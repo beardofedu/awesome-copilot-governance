@@ -366,8 +366,12 @@ class GovernanceWatchPromptTests(unittest.TestCase):
 
     def test_compiled_runtime_allows_retrieval_and_rate_limit_wait(self):
         config = compiled_json_env("GH_AW_COPILOT_SDK_TOOL_CONFIG")
-        self.assertTrue(config["capabilities"]["webFetch"])
-        for tool in ("web_fetch", "shell(curl:*)", "shell(sleep)"):
+        manifest = json.loads(LOCK.split("# gh-aw-manifest: ", 1)[1].splitlines()[0])
+        self.assertTrue(config["capabilities"]["mcp"])
+        self.assertIn(
+            {"name": "web-fetch", "tools": ["web_fetch"]}, manifest["mcp_servers"]
+        )
+        for tool in ("web-fetch", "shell(curl:*)", "shell(sleep)"):
             with self.subTest(tool=tool):
                 self.assertIn(tool, config["permissions"]["allowedTools"])
 
