@@ -3,7 +3,7 @@ layout: default
 title: "`managed-settings.json` — Enterprise Governance Settings"
 nav_order: 3
 permalink: /sections/managed-settings/
-last_reviewed: 2026-11-18
+last_reviewed: 2026-11-30
 ---
 
 # `managed-settings.json` — Enterprise Governance Settings
@@ -42,7 +42,8 @@ Exception: in Copilot CLI, VS Code Agent Host sessions, and the Copilot app, the
 | `features.computerUse` | Set `false` to prevent users enabling [computer use](https://docs.github.com/en/copilot/reference/enterprise-administrators/enterprise-managed-settings#featurescomputeruse) (local settings can't override); `true` or omitted leaves it to users | ✅ | ❌ | ✅ | ❌ | ❌ |
 | `model` | Set the default model for new conversations ([JetBrains support](https://github.blog/changelog/2026-10-10-new-controls-and-chat-improvements-in-copilot-for-jetbrains/)) | ✅ | ✅ | ✅ | ✅ | ✅ |
 | `autoTier` | Default Auto routing tier when `model` is `"auto"`: `efficiency`, `balance`, `intelligence`, `unmanaged` (most→least restrictive); needs CLI 1.0.87-0+ / VS Code 1.140.0+ | ✅ | ✅ | ❌ | ❌ | ❌ |
-| `fusionTier` | Default effort level when `model` is `fusion`: `standard`, `high`, `max`, `unmanaged` (most→least restrictive); plain string locks, `{ "overridable": ... }` provides a default; needs CLI 1.0.104-3+ / VS Code 1.144.0+ / Copilot app 1.1.33-4+ ([details](https://docs.github.com/en/copilot/reference/enterprise-administrators/enterprise-managed-settings#fusiontier)) | ✅ | ✅ | ✅ | ❌ | ❌ |
+| `fusionTier` | Default effort level when `model` is `fusion`: `standard`, `high`, `max`, `unmanaged` (most→least restrictive); plain string locks, `{ "overridable": ... }` provides a default; needs CLI 1.0.104-3+ / VS Code 1.144.0+ / Copilot app 1.1.33-4+ / JetBrains plugin 1.21.0+ ([details](https://docs.github.com/en/copilot/reference/enterprise-administrators/enterprise-managed-settings#fusiontier)) | ✅ | ✅ | ✅ | ❌ | ✅ |
+| `strictPluginOnlyCustomization` | Require selected customization categories (`skills`, `agents`, `hooks`, `mcp`, `extensions`) to come from eligible plugins or managed settings instead of standalone user, workspace, or project config. Value: `true` (all five), `false`/omitted (no restriction from this key), or an array of categories, e.g. `["mcp", "extensions"]`; can be wrapped in `{ "overridable": VALUE }`. Restrictions from overlapping teams and from server, device, and policy-helper sources combine, so any source that restricts a category keeps it restricted. Other policies (MCP allow/deny lists, permissions, sandbox) still apply ([details](https://docs.github.com/en/copilot/reference/enterprise-administrators/enterprise-managed-settings#strictpluginonlycustomization)) | n/a | n/a | n/a | n/a | n/a |
 | `communication.support.url` | Informational HTTP(S) organization help URL; Copilot CLI can link to it when directing users to an administrator ([reference](https://docs.github.com/en/copilot/reference/enterprise-administrators/enterprise-managed-settings#communicationsupporturl)) | ✅ | ❌ | ❌ | ❌ | ❌ |
 | `sandbox` | Minimum sandbox: command exec, filesystem/network access, credentials, local MCP/LSP servers (cumulative-restrictive); including this key enforces a minimum client version, so users pinned to older clients must update to keep using Copilot ([source](https://github.blog/changelog/2026-10-13-enterprise-managed-settings-enforcement-updates/)) | ✅ | ✅ (Agent Host sessions, VS Code 1.138.0+) | ✅ | ❌ | ❌ |
 | `telemetry` | Route usage data to your own OpenTelemetry collector; fine-grained `capture` classes for identity and content ([details](#telemetry-capture-controls)) | ✅ | ✅ | ✅ | ❌ | ✅ |
@@ -50,6 +51,8 @@ Exception: in Copilot CLI, VS Code Agent Host sessions, and the Copilot app, the
 | `remoteControl` | Restrict remote control of CLI sessions on this device by SSO org authorization | ✅ | ✅ | ❌ | ❌ | ❌ |
 
 `permissions.model` is a legacy fallback only; use the top-level `model` key in new configurations.
+
+The reference's client-support table does not list `strictPluginOnlyCustomization`, so its client columns are marked n/a; verify enforcement in each client you use. The [managed settings generator]({{ '/sections/managed-settings-generator/' | relative_url }}) does not yet include this key.
 
 ### Permission modes: assisted permissions
 

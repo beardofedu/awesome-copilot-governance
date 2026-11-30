@@ -9,6 +9,13 @@ permalink: /changelog/
 
 Guide updates, including those from the [Copilot Governance Watch](https://github.com/{{ site.github.repository_nwo | default: 'beardofedu/awesome-copilot-governance' }}/blob/main/.github/workflows/copilot-governance-watch.md) workflow, are recorded here, newest first. Product updates link to their official sources and the training pages that were updated.
 
+## 2026-11-30
+
+- **Added** — Managed settings `strictPluginOnlyCustomization` value format (`true`, `false`, or an array of `skills`, `agents`, `hooks`, `mcp`, `extensions`), `overridable` wrapper and source-combination behavior; resolved the matching known gap ([source](https://docs.github.com/en/copilot/reference/enterprise-administrators/enterprise-managed-settings#strictpluginonlycustomization)) — Updated: [Managed Settings]({{ '/sections/managed-settings/' | relative_url }}), [Plugin Marketplaces]({{ '/sections/plugin-marketplaces/' | relative_url }}), [Known Gaps]({{ '/sections/known-gaps/' | relative_url }})
+- **Corrected** — `fusionTier` is now documented as supported in the JetBrains plugin 1.21.0+ ([source](https://docs.github.com/en/copilot/reference/enterprise-administrators/enterprise-managed-settings#fusiontier)) — Updated: [Managed Settings]({{ '/sections/managed-settings/' | relative_url }}), [Model & Data Governance]({{ '/sections/model-data-governance/' | relative_url }})
+- **Added** — JetBrains Nov 17 release details: Fusion applies enterprise-managed tier defaults, code review uses the agent review engine, and cloud sandbox and remote access are public previews with unspecified policy coverage ([source](https://github.blog/changelog/2026-11-17-github-copilot-in-jetbrains-ignite-releases/)) — Updated: [Enterprise & Org Policies]({{ '/sections/enterprise-org-policies/' | relative_url }}), [Known Gaps]({{ '/sections/known-gaps/' | relative_url }})
+- **Added** — Azure DevOps integration in the Copilot app (public preview, off by default, no cloud sessions) and the unspecified admin-control gap ([source](https://github.blog/changelog/2026-11-17-github-copilot-app-microsoft-ignite-releases/)) — Updated: [Plan-Tier Gating]({{ '/sections/plan-tier-gating/' | relative_url }}), [Known Gaps]({{ '/sections/known-gaps/' | relative_url }})
+
 ## 2026-11-20
 
 - **Corrected** — Managed settings generator model list now includes `gpt-6.2-sol`, `gpt-6.2-astra` and `gemini-4-hydrogen`, whose identifiers appear in the CLI reference ([source](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference)) — Updated: [Managed Settings Generator]({{ '/sections/managed-settings-generator/' | relative_url }})
