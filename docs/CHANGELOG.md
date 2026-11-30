@@ -9,6 +9,10 @@ permalink: /changelog/
 
 Guide updates, including those from the [Copilot Governance Watch](https://github.com/{{ site.github.repository_nwo | default: 'beardofedu/awesome-copilot-governance' }}/blob/main/.github/workflows/copilot-governance-watch.md) workflow, are recorded here, newest first. Product updates link to their official sources and the training pages that were updated.
 
+## 2026-11-30
+
+- **Corrected** — Content exclusion now documented as applying to Copilot agents in IDEs, Copilot CLI and the GitHub Copilot app (blocking access through Copilot tools and checking identifiable paths in commands, but not indirect access), replacing the earlier statement that IDE agent mode does not honor it; added scope, limitations and propagation timing ([source](https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/content-exclusion), [how-to](https://docs.github.com/en/copilot/how-tos/configure-content-exclusion/exclude-content-from-copilot)) — Updated: [Content Controls]({{ '/sections/content-controls/' | relative_url }}), [Course Outline]({{ '/sections/course-outline/' | relative_url }})
+
 ## 2026-11-20
 
 - **Corrected** — Managed settings generator model list now includes `gpt-6.2-sol`, `gpt-6.2-astra` and `gemini-4-hydrogen`, whose identifiers appear in the CLI reference ([source](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference)) — Updated: [Managed Settings Generator]({{ '/sections/managed-settings-generator/' | relative_url }})
