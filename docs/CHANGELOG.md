@@ -9,6 +9,16 @@ permalink: /changelog/
 
 Guide updates, including those from the [Copilot Governance Watch](https://github.com/{{ site.github.repository_nwo | default: 'beardofedu/awesome-copilot-governance' }}/blob/main/.github/workflows/copilot-governance-watch.md) workflow, are recorded here, newest first. Product updates link to their official sources and the training pages that were updated.
 
+## 2026-11-30
+
+- **Added** — Copilot code review billing default change: unset billing choices move to organization billing on December 30, 2026, Member choices stay, and accounts without AI Credits paid usage, a billing lock, or a billable customer are set to Member ([source](https://github.blog/changelog/2026-11-25-copilot-code-review-billing-will-default-to-the-organization/)) — Updated: [Enterprise & Org Policies]({{ '/sections/enterprise-org-policies/' | relative_url }})
+
+- **Added** — Secret scanning on demand for Copilot's security review specialist (public preview, off by default; opt-in and AI credit billing) ([source](https://github.blog/changelog/2026-11-17-secret-scanning-on-demand-for-developers-and-agents/)) — Updated: [Enterprise & Org Policies]({{ '/sections/enterprise-org-policies/' | relative_url }})
+
+- **Added** — Usage reports gain a `user_id` column on December 1, 2026 (detailed, AI usage, and premium request reports, including REST exports); scripts that read columns by position must switch to header names ([source](https://github.blog/changelog/2026-11-23-usage-reports-will-include-a-user-id-column-starting-december-1/)) — Updated: [Audit & Visibility]({{ '/sections/audit-visibility/' | relative_url }})
+
+- **Added** — `features.browserUse` managed setting for browser use (public preview, requires the GitHub Copilot Chrome extension) ([source](https://github.blog/changelog/2026-11-17-let-github-copilot-interact-with-your-browser/)) — Updated: [Managed Settings]({{ '/sections/managed-settings/' | relative_url }})
+
 ## 2026-11-20
 
 - **Corrected** — Managed settings generator model list now includes `gpt-6.2-sol`, `gpt-6.2-astra` and `gemini-4-hydrogen`, whose identifiers appear in the CLI reference ([source](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference)) — Updated: [Managed Settings Generator]({{ '/sections/managed-settings-generator/' | relative_url }})

@@ -3,7 +3,7 @@ layout: default
 title: "`managed-settings.json` — Enterprise Governance Settings"
 nav_order: 3
 permalink: /sections/managed-settings/
-last_reviewed: 2026-11-18
+last_reviewed: 2026-11-30
 ---
 
 # `managed-settings.json` — Enterprise Governance Settings
@@ -40,6 +40,7 @@ Exception: in Copilot CLI, VS Code Agent Host sessions, and the Copilot app, the
 | `permissions.disableAssistedPermissionsMode` | Set `true` to stop users enabling [assisted permissions](https://docs.github.com/en/copilot/reference/enterprise-administrators/enterprise-managed-settings#disableassistedpermissionsmode) (LLM-evaluated auto-approval of clearly safe requests); does not disable bypass mode | ✅ | ✅ | ✅ | ❌ | ❌ |
 | `permissions.defaultMode` | Default permission mode for new sessions: `manual`, `assisted`, or `allow-all`; a default, not a lock ([details](https://docs.github.com/en/copilot/reference/enterprise-administrators/enterprise-managed-settings#defaultmode)) | ✅ | ✅ | ✅ | ❌ | ❌ |
 | `features.computerUse` | Set `false` to prevent users enabling [computer use](https://docs.github.com/en/copilot/reference/enterprise-administrators/enterprise-managed-settings#featurescomputeruse) (local settings can't override); `true` or omitted leaves it to users | ✅ | ❌ | ✅ | ❌ | ❌ |
+| `features.browserUse` | Set `false` to prevent users enabling browser use (public preview; needs the GitHub Copilot Chrome extension) in the CLI, Copilot app, VS Code, or JetBrains; `true` or omitted leaves it to users ([announcement](https://github.blog/changelog/2026-11-17-let-github-copilot-interact-with-your-browser/), [reference](https://docs.github.com/en/copilot/reference/enterprise-administrators/enterprise-managed-settings)) | ✅ | ✅ | ✅ | ❌ | ✅ |
 | `model` | Set the default model for new conversations ([JetBrains support](https://github.blog/changelog/2026-10-10-new-controls-and-chat-improvements-in-copilot-for-jetbrains/)) | ✅ | ✅ | ✅ | ✅ | ✅ |
 | `autoTier` | Default Auto routing tier when `model` is `"auto"`: `efficiency`, `balance`, `intelligence`, `unmanaged` (most→least restrictive); needs CLI 1.0.87-0+ / VS Code 1.140.0+ | ✅ | ✅ | ❌ | ❌ | ❌ |
 | `fusionTier` | Default effort level when `model` is `fusion`: `standard`, `high`, `max`, `unmanaged` (most→least restrictive); plain string locks, `{ "overridable": ... }` provides a default; needs CLI 1.0.104-3+ / VS Code 1.144.0+ / Copilot app 1.1.33-4+ ([details](https://docs.github.com/en/copilot/reference/enterprise-administrators/enterprise-managed-settings#fusiontier)) | ✅ | ✅ | ✅ | ❌ | ❌ |
