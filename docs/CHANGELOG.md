@@ -9,6 +9,10 @@ permalink: /changelog/
 
 Guide updates, including those from the [Copilot Governance Watch](https://github.com/{{ site.github.repository_nwo | default: 'beardofedu/awesome-copilot-governance' }}/blob/main/.github/workflows/copilot-governance-watch.md) workflow, are recorded here, newest first. Product updates link to their official sources and the training pages that were updated.
 
+## 2026-12-01
+
+- **Added** — Network hosts required by Copilot voice features in the CLI and Copilot app (Foundry Local model catalog and download endpoints) ([source](https://docs.github.com/en/copilot/reference/copilot-allowlist-reference)) — Updated: [Network-Level Controls]({{ '/sections/network-controls/' | relative_url }})
+
 ## 2026-11-30
 
 - **Added** — Managed settings `strictPluginOnlyCustomization` value format (`true`, `false`, or an array of `skills`, `agents`, `hooks`, `mcp`, `extensions`), `overridable` wrapper and source-combination behavior; resolved the matching known gap ([source](https://docs.github.com/en/copilot/reference/enterprise-administrators/enterprise-managed-settings#strictpluginonlycustomization)) — Updated: [Managed Settings]({{ '/sections/managed-settings/' | relative_url }}), [Plugin Marketplaces]({{ '/sections/plugin-marketplaces/' | relative_url }}), [Known Gaps]({{ '/sections/known-gaps/' | relative_url }})

@@ -3,7 +3,7 @@ layout: default
 title: "Network-Level Controls"
 nav_order: 9
 permalink: /sections/network-controls/
-last_reviewed: 2026-11-05
+last_reviewed: 2026-12-01
 ---
 
 # Network-Level Controls
@@ -13,6 +13,8 @@ last_reviewed: 2026-11-05
 > - [Copilot allowlist reference](https://docs.github.com/en/copilot/reference/copilot-allowlist-reference)
 
 Use `gh api meta -q '.domains | .website, .copilot'` to pull current wildcard domains; also allow apex `github.com` separately. Includes a dedicated [cloud-agent allowlist section]({{ '/sections/cloud-agent/#network-firewall' | relative_url }}).
+
+**Copilot voice features (CLI and Copilot app):** these run a speech-to-text model locally through Foundry Local, but query the model catalog and download models over outbound requests. Behind a restrictive proxy, also allow `https://ai.azure.com` (model catalog), `https://api.catalog.azureml.ms` (region detection for downloads), `https://*.api.azureml.ms` (regional catalog endpoints) and `https://amlwlrt4*.blob.core.windows.net` (model downloads from regional Azure Blob Storage; the wildcard matches the regional storage accounts, and the account depends on the Azure region closest to the user) ([source](https://docs.github.com/en/copilot/reference/copilot-allowlist-reference)). If you block these hosts, voice features can't fetch their model; the docs don't state how the features behave in that case.
 
 ### Subscription-based network routing (block non-enterprise Copilot plans at the firewall)
 > **Official documentation**
