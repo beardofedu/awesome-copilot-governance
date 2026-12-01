@@ -3,7 +3,7 @@ layout: default
 title: "Copilot Coding (Cloud) Agent Governance"
 nav_order: 6
 permalink: /sections/cloud-agent/
-last_reviewed: 2026-11-18
+last_reviewed: 2026-12-01
 ---
 
 # Copilot Coding (Cloud) Agent Governance
@@ -17,7 +17,8 @@ Enable cloud-agent workflows with appropriate access, review, network, and cost 
 - Configured via **"Internet access" tab** (org and repo level); covers both cloud agent and Copilot code review.
 - Default: firewalled, with a recommended allowlist (OS package managers, container registries, language registries, CAs, Playwright download hosts) enabled.
 - Blocked requests show up as a **warning in the PR body/comment** (address + command).
-- **Limitations:** only covers processes launched via the agent's Bash tool — **does not cover MCP servers or setup-step processes**; only active inside the GitHub Actions appliance; not a comprehensive security boundary, so don't treat it as a substitute for allowlisting MCP servers.
+- **Limitations:** only covers processes launched via the agent's Bash tool, plus (in cloud sandboxes) the built-in Playwright MCP server and its browser processes. It **does not cover other MCP servers** (including repository-configured replacements for Playwright) **or setup-step processes**. It only operates inside the agent's environment (a GitHub Actions runner or a cloud sandbox) and is not a comprehensive security boundary, so don't treat it as a substitute for allowlisting MCP servers.
+- Org owners can set **Enable firewall** and **Recommended allowlist** to Enabled, Disabled, or *Let repositories decide* (default), and can disable **Allow repository custom rules**. Org custom allowlist entries can't be deleted at repo level and are combined with repo rules. Entries can be a domain (includes subdomains) or a URL (limited to that scheme, host, and path prefix). Repo settings locked by an org-level Enabled/Disabled value can't be changed per repository.
 
 ### Workflow & merge safety
 > **Official documentation**
