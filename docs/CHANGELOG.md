@@ -9,6 +9,11 @@ permalink: /changelog/
 
 Guide updates, including those from the [Copilot Governance Watch](https://github.com/{{ site.github.repository_nwo | default: 'beardofedu/awesome-copilot-governance' }}/blob/main/.github/workflows/copilot-governance-watch.md) workflow, are recorded here, newest first. Product updates link to their official sources and the training pages that were updated.
 
+## 2026-12-01
+
+- **Added** — Claude Opus 4.8 (fast) deprecation effective 2026-11-30, with the default-model-enablement behavior for the replacement model ([source](https://github.blog/changelog/2026-11-30-claude-opus-4-8-fast-deprecated-on-november-30-2026/)) — Updated: [Model & Data Governance]({{ '/sections/model-data-governance/' | relative_url }})
+- **Added** — JetBrains Nov 30 release: Automation preview, Foundry and Azure OpenAI models, GA JetBrains MCP server integration in IDEs 2026.1+, and dropped 2025.2 support; recorded the unspecified policy coverage as a known gap ([source](https://github.blog/changelog/2026-11-30-automation-and-more-in-github-copilot-for-jetbrains/)) — Updated: [Enterprise & Org Policies]({{ '/sections/enterprise-org-policies/' | relative_url }}), [Known Gaps]({{ '/sections/known-gaps/' | relative_url }})
+
 ## 2026-11-30
 
 - **Added** — Managed settings `strictPluginOnlyCustomization` value format (`true`, `false`, or an array of `skills`, `agents`, `hooks`, `mcp`, `extensions`), `overridable` wrapper and source-combination behavior; resolved the matching known gap ([source](https://docs.github.com/en/copilot/reference/enterprise-administrators/enterprise-managed-settings#strictpluginonlycustomization)) — Updated: [Managed Settings]({{ '/sections/managed-settings/' | relative_url }}), [Plugin Marketplaces]({{ '/sections/plugin-marketplaces/' | relative_url }}), [Known Gaps]({{ '/sections/known-gaps/' | relative_url }})
