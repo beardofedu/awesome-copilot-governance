@@ -155,6 +155,198 @@
       "source": "https://githubuniverse.com/on-the-road",
       "start_date": "2026-12-10",
       "end_date": "2026-12-10"
+    },
+    {
+      "name": "Agentic Day: Philadelphia",
+      "source": "https://github.com/resources/events",
+      "start_date": "2026-12-08",
+      "end_date": "2026-12-08"
+    },
+    {
+      "name": "Universe: Under the Hood (EMEA)",
+      "source": "https://github.com/resources/events",
+      "start_date": "2026-12-02",
+      "end_date": "2026-12-02"
+    },
+    {
+      "name": "Universe: Under the Hood (APAC)",
+      "source": "https://github.com/resources/events",
+      "start_date": "2026-12-09",
+      "end_date": "2026-12-09"
+    },
+    {
+      "name": "Universe: Under the Hood",
+      "source": "https://github.com/resources/events",
+      "start_date": "2026-12-15",
+      "end_date": "2026-12-15"
+    },
+    {
+      "name": "Building the agentic SDLC (December 2)",
+      "source": "https://github.com/resources/events",
+      "start_date": "2026-12-02",
+      "end_date": "2026-12-02"
+    },
+    {
+      "name": "Building the agentic SDLC (December 16)",
+      "source": "https://github.com/resources/events",
+      "start_date": "2026-12-16",
+      "end_date": "2026-12-16"
+    },
+    {
+      "name": "Building the agentic SDLC (January 6)",
+      "source": "https://github.com/resources/events",
+      "start_date": "2027-01-06",
+      "end_date": "2027-01-06"
+    },
+    {
+      "name": "Microsoft AI Tour: Toronto",
+      "source": "https://github.com/resources/events",
+      "start_date": "2027-01-13",
+      "end_date": "2027-01-13"
+    },
+    {
+      "name": "Microsoft AI Tour: Madrid",
+      "source": "https://github.com/resources/events",
+      "start_date": "2027-01-14",
+      "end_date": "2027-01-14"
+    },
+    {
+      "name": "Microsoft AI Tour: Taipei",
+      "source": "https://github.com/resources/events",
+      "start_date": "2027-01-20",
+      "end_date": "2027-01-20"
+    },
+    {
+      "name": "Microsoft AI Tour: Chicago",
+      "source": "https://github.com/resources/events",
+      "start_date": "2027-02-02",
+      "end_date": "2027-02-02"
+    },
+    {
+      "name": "Microsoft AI Tour: Sydney",
+      "source": "https://github.com/resources/events",
+      "start_date": "2027-02-04",
+      "end_date": "2027-02-04"
+    },
+    {
+      "name": "Microsoft AI Tour: Johannesburg",
+      "source": "https://github.com/resources/events",
+      "start_date": "2027-02-10",
+      "end_date": "2027-02-10"
+    },
+    {
+      "name": "Microsoft AI Tour: Mumbai",
+      "source": "https://github.com/resources/events",
+      "start_date": "2027-02-10",
+      "end_date": "2027-02-10"
+    },
+    {
+      "name": "Microsoft AI Tour: Bengaluru",
+      "source": "https://github.com/resources/events",
+      "start_date": "2027-02-15",
+      "end_date": "2027-02-15"
+    },
+    {
+      "name": "Microsoft AI Tour: Milan",
+      "source": "https://github.com/resources/events",
+      "start_date": "2027-02-18",
+      "end_date": "2027-02-18"
+    },
+    {
+      "name": "Microsoft AI Tour: Stockholm",
+      "source": "https://github.com/resources/events",
+      "start_date": "2027-03-17",
+      "end_date": "2027-03-17"
+    },
+    {
+      "name": "Microsoft AI Tour: New York City",
+      "source": "https://github.com/resources/events",
+      "start_date": "2027-03-18",
+      "end_date": "2027-03-18"
+    },
+    {
+      "name": "Microsoft AI Tour: São Paulo",
+      "source": "https://github.com/resources/events",
+      "start_date": "2027-03-24",
+      "end_date": "2027-03-24"
+    },
+    {
+      "name": "Microsoft AI Tour: Riyadh",
+      "source": "https://github.com/resources/events",
+      "start_date": "2027-04-07",
+      "end_date": "2027-04-07"
+    },
+    {
+      "name": "Microsoft AI Tour: Seoul",
+      "source": "https://github.com/resources/events",
+      "start_date": "2027-04-14",
+      "end_date": "2027-04-14"
+    },
+    {
+      "name": "Microsoft AI Tour: Zurich",
+      "source": "https://github.com/resources/events",
+      "start_date": "2027-04-15",
+      "end_date": "2027-04-15"
+    },
+    {
+      "name": "Microsoft AI Tour: Tokyo",
+      "source": "https://github.com/resources/events",
+      "start_date": "2027-04-15",
+      "end_date": "2027-04-15"
+    },
+    {
+      "name": "Microsoft AI Tour: Jakarta",
+      "source": "https://github.com/resources/events",
+      "start_date": "2027-04-22",
+      "end_date": "2027-04-22"
+    },
+    {
+      "name": "Microsoft AI Tour: Miami",
+      "source": "https://github.com/resources/events",
+      "start_date": "2027-04-28",
+      "end_date": "2027-04-28"
+    },
+    {
+      "name": "Microsoft AI Tour: Copenhagen",
+      "source": "https://github.com/resources/events",
+      "start_date": "2027-04-29",
+      "end_date": "2027-04-29"
+    },
+    {
+      "name": "Microsoft AI Tour: Montreal",
+      "source": "https://github.com/resources/events",
+      "start_date": "2027-05-25",
+      "end_date": "2027-05-25"
+    },
+    {
+      "name": "Microsoft AI Tour: Brussels",
+      "source": "https://github.com/resources/events",
+      "start_date": "2027-05-27",
+      "end_date": "2027-05-27"
+    },
+    {
+      "name": "Microsoft AI Tour: Tel Aviv",
+      "source": "https://github.com/resources/events",
+      "start_date": "2027-06-02",
+      "end_date": "2027-06-02"
+    },
+    {
+      "name": "Microsoft AI Tour: Houston",
+      "source": "https://github.com/resources/events",
+      "start_date": "2027-06-02",
+      "end_date": "2027-06-02"
+    },
+    {
+      "name": "Microsoft AI Tour: Atlanta",
+      "source": "https://github.com/resources/events",
+      "start_date": "2027-06-15",
+      "end_date": "2027-06-15"
+    },
+    {
+      "name": "Microsoft AI Tour: Osaka",
+      "source": "https://github.com/resources/events",
+      "start_date": "2027-06-24",
+      "end_date": "2027-06-24"
     }
   ]
 }

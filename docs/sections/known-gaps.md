@@ -3,12 +3,12 @@ layout: default
 title: "Known Gaps to Verify"
 nav_order: 14
 permalink: /sections/known-gaps/
-last_reviewed: 2026-11-05
+last_reviewed: 2026-11-30
 ---
 
 # Known Gaps to Verify
 
-Reviewed against official GitHub documentation on **November 5, 2026**.
+Reviewed against official GitHub documentation on **November 30, 2026**.
 
 ## Verified answers
 
@@ -45,6 +45,14 @@ The policy interactions are now documented. Connectors require **Editor preview 
 
 The Memory guide says repository facts are supported in code review, while user-level preferences are not; Slack and Teams sessions started through Copilot cloud agent follow cloud-agent behavior. The policy reference explicitly limits VS Code support to Local Agent Host sessions with the app's Memory setting enabled, and app support to accounts where Memory is available. The guide lists GitHub Mobile as a Memory surface; its policy coverage remains unclear (see open questions). Dreaming is a separate control in the **Memory** policy section, and its repository scope follows the Memory repository-access selection.
 
+### `strictPluginOnlyCustomization` value format
+
+> **Official sources**
+> - [Control where GitHub Copilot customizations come from](https://github.blog/changelog/2026-11-16-control-where-github-copilot-customizations-come-from)
+> - [Enterprise managed settings reference: `strictPluginOnlyCustomization`](https://docs.github.com/en/copilot/reference/enterprise-administrators/enterprise-managed-settings#strictpluginonlycustomization)
+
+The reference now documents the value format: `true` restricts all five categories (`skills`, `agents`, `hooks`, `mcp`, `extensions`), `false` or omitted adds no restriction, and an array restricts only the listed categories. Wrapping the value in `{ "overridable": VALUE }` lets enterprise-team, organization, and organization-team settings replace the enterprise default; restrictions from overlapping sources combine. The reference's client-support table does not list this key, so confirm enforcement per client before relying on it.
+
 ## Open questions
 
 ### Server-to-server authentication for Copilot SDK apps
@@ -80,9 +88,16 @@ The announcement says Air administrators can disable Copilot with an Air governa
 
 The built-in Xcode coding assistant is in public preview starting with Xcode 27.3 beta and supports all Copilot plans; it is separate from the existing Copilot for Xcode extension. The announcement does not explain which enterprise policies or managed-settings controls apply to this integration.
 
-### `strictPluginOnlyCustomization` value format
+### GitHub Copilot in JetBrains cloud sandbox and remote access previews
 
 > **Official source**
-> - [Control where GitHub Copilot customizations come from](https://github.blog/changelog/2026-11-16-control-where-github-copilot-customizations-come-from)
+> - [GitHub Copilot in JetBrains, Ignite releases](https://github.blog/changelog/2026-11-17-github-copilot-in-jetbrains-ignite-releases/)
 
-The announcement names the managed setting and its five categories (skills, custom agents, hooks, MCP servers, executable extensions) but the [enterprise managed settings reference](https://docs.github.com/en/copilot/reference/enterprise-administrators/enterprise-managed-settings) did not document the key's value format when reviewed, so it is not in the managed settings table or generator. Confirm the syntax before deploying.
+The Nov 17 JetBrains release adds **cloud sandbox** and **remote access** (opt-in, so Copilot chats can be reached from other clients such as VS Code and the Copilot app), both in public preview and rolling out in phases. The announcement does not say which enterprise policies or managed settings govern these preview features in JetBrains. Review the plan's policies and the [managed settings client table]({{ '/sections/managed-settings/#supported-keys' | relative_url }}) before enabling them broadly.
+
+### Azure DevOps integration in the Copilot app
+
+> **Official source**
+> - [GitHub Copilot app, Microsoft Ignite releases](https://github.blog/changelog/2026-11-17-github-copilot-app-microsoft-ignite-releases/)
+
+Azure DevOps integration (public preview) is off by default; users turn it on under **Settings** > **Experimental** and sign in under **Accounts** > **Add account** with a Microsoft account. Cloud sessions are not available for Azure DevOps repositories. The announcement does not say whether an enterprise policy or managed setting can enable or disable it; treat it as a user-level experimental feature until GitHub documents admin controls.
