@@ -96,8 +96,7 @@ class GovernanceWatchPromptTests(unittest.TestCase):
                 grants = {f"shell({executable})", f"shell({executable}:*)"}
                 self.assertTrue(grants & allowed, f"No SDK grant for {command}")
                 self.assertTrue(grants & sidecar_allowed, f"No sidecar grant for {command}")
-        self.assertEqual(executables, {"date", "ls", "cat", "grep", "rg", "head", "tail", "curl"})
-        self.assertIn("--connect-timeout 15 --max-time 60", commands)
+        self.assertEqual(executables, {"date", "ls", "cat", "grep", "rg", "head", "tail"})
 
     def test_file_path_discovery_uses_an_allowed_single_command(self):
         commands = EXECUTION_CONTRACT.split("```bash\n", 1)[1].split("```", 1)[0]
@@ -118,7 +117,7 @@ class GovernanceWatchPromptTests(unittest.TestCase):
             if value == "--allow-tool"
         }
         expected_shell = {
-            "shell(cat)", "shell(curl:*)", "shell(date)", "shell(echo)",
+            "shell(cat)", "shell(date)", "shell(echo)",
             "shell(find)", "shell(git add:*)", "shell(git branch:*)",
             "shell(git checkout:*)", "shell(git commit:*)", "shell(git merge:*)",
             "shell(git rm:*)", "shell(git status)", "shell(git switch:*)",
@@ -171,10 +170,6 @@ class GovernanceWatchPromptTests(unittest.TestCase):
             with self.subTest(instruction=instruction):
                 self.assertIn(instruction, denial)
         retrieval = PROMPT.split("## Step 2", 1)[1].split("## Step 3", 1)[0]
-        self.assertIn(
-            "Run each request as a standalone `bash` tool call",
-            retrieval,
-        )
         self.assertIn(
             "For a workflow permission denial, follow the first-denial instruction above",
             retrieval,
@@ -242,7 +237,7 @@ class GovernanceWatchPromptTests(unittest.TestCase):
         for instruction in (
             "create a pull request for actionable changes",
             "emit `noop` when the review found none",
-            "`missing_tool` only when all three retrieval paths failed or were unavailable",
+            "`missing_tool` only when both retrieval paths failed or were unavailable",
             "`report_incomplete` for an interruption or blocker",
         ):
             with self.subTest(instruction=instruction):
@@ -314,22 +309,18 @@ class GovernanceWatchPromptTests(unittest.TestCase):
             with self.subTest(instruction=instruction):
                 self.assertIn(instruction, COMPLETION_SIGNAL)
 
-    def test_retrieval_fallback_uses_allowed_curl(self):
+    def test_retrieval_uses_paginated_web_fetch_and_github_fallback(self):
         frontmatter, body = PROMPT.split("---", 2)[1:]
-        self.assertIn('    - "curl"\n', frontmatter)
+        self.assertNotIn('    - "curl"\n', frontmatter)
         retrieval = body.split("## Step 2 — Review the sources\n", 1)[1]
         web_fetch = retrieval.index("1. The `web_fetch`")
-        curl = retrieval.index("2. Run `curl --fail")
-        github = retrieval.index("3. The remote GitHub MCP tools")
-        self.assertLess(web_fetch, curl)
-        self.assertLess(curl, github)
-        self.assertIn("--connect-timeout 15 --max-time 60", retrieval)
-        self.assertIn(
-            "Run each request as a standalone `bash` tool call; "
-            "do not pipe its output or chain it with other shell commands.",
-            retrieval,
-        )
-        self.assertNotIn("Do **not** try to fetch URLs from `bash`", body)
+        github = retrieval.index("2. The remote GitHub MCP tools")
+        self.assertLess(web_fetch, github)
+        self.assertIn("from the `web-fetch` MCP server", retrieval)
+        self.assertIn("`start_index` and `max_length`", retrieval)
+        self.assertIn("truncation is not a retrieval failure", retrieval)
+        self.assertIn("only after `web_fetch` is unavailable or fails", retrieval)
+        self.assertIn("Do not fetch URLs through `bash` or use `curl`", retrieval)
         self.assertIn("using the retrieval order in Step 2", body)
         self.assertIn("Never send credentials, repository file contents", body)
 
@@ -361,7 +352,7 @@ class GovernanceWatchPromptTests(unittest.TestCase):
         bash = frontmatter.split("  bash:\n", 1)[1].split("  github:\n", 1)[0]
         self.assertEqual(
             [json.loads(line.strip()[2:]) for line in bash.splitlines()],
-            ["curl", "sleep", "date *", "ls *", "cat *", "grep *", "rg *", "find *"],
+            ["sleep", "date *", "ls *", "cat *", "grep *", "rg *", "find *"],
         )
 
     def test_compiled_runtime_allows_retrieval_and_rate_limit_wait(self):
@@ -371,9 +362,10 @@ class GovernanceWatchPromptTests(unittest.TestCase):
         self.assertIn(
             {"name": "web-fetch", "tools": ["web_fetch"]}, manifest["mcp_servers"]
         )
-        for tool in ("web-fetch", "shell(curl:*)", "shell(sleep)"):
+        for tool in ("web-fetch", "shell(sleep)"):
             with self.subTest(tool=tool):
                 self.assertIn(tool, config["permissions"]["allowedTools"])
+        self.assertNotIn("shell(curl:*)", config["permissions"]["allowedTools"])
 
     def test_retrieval_failure_paths_require_terminal_incomplete_output(self):
         source_review = PROMPT.split("## Step 2", 1)[1].split("## Step 3", 1)[0]
@@ -381,7 +373,7 @@ class GovernanceWatchPromptTests(unittest.TestCase):
             "\n### a.", 1
         )[0]
         self.assertIn(
-            "all three retrieval paths are unavailable or fail", retrieval_rules
+            "both retrieval paths are unavailable or fail", retrieval_rules
         )
         self.assertIn(
             "Then call `report_incomplete` with the retrieval blocker", retrieval_rules
