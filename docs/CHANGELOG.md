@@ -9,6 +9,11 @@ permalink: /changelog/
 
 Guide updates, including those from the [Copilot Governance Watch](https://github.com/{{ site.github.repository_nwo | default: 'beardofedu/awesome-copilot-governance' }}/blob/main/.github/workflows/copilot-governance-watch.md) workflow, are recorded here, newest first. Product updates link to their official sources and the training pages that were updated.
 
+## 2026-12-01
+
+- **Added** — Targeted organization model rules preview closing: no new enablement from December 1, 2026, and GitHub migrates or removes remaining rules on January 12, 2027 ([source](https://github.blog/changelog/2026-12-01-deprecation-of-org-model-targeting-rules-preview/)) — Updated: [Model & Data Governance]({{ '/sections/model-data-governance/' | relative_url }})
+- **Added** — Platform limits starting January 5, 2027: soft and hard limits for users and teams per organization and organizations and users per enterprise on github.com and ghe.com Enterprise Cloud ([source](https://github.blog/changelog/2026-12-01-upcoming-github-platform-updates-to-protect-the-customer-experience/)) — Updated: [Enterprise & Org Policies]({{ '/sections/enterprise-org-policies/' | relative_url }})
+
 ## 2026-11-30
 
 - **Added** — Managed settings `strictPluginOnlyCustomization` value format (`true`, `false`, or an array of `skills`, `agents`, `hooks`, `mcp`, `extensions`), `overridable` wrapper and source-combination behavior; resolved the matching known gap ([source](https://docs.github.com/en/copilot/reference/enterprise-administrators/enterprise-managed-settings#strictpluginonlycustomization)) — Updated: [Managed Settings]({{ '/sections/managed-settings/' | relative_url }}), [Plugin Marketplaces]({{ '/sections/plugin-marketplaces/' | relative_url }}), [Known Gaps]({{ '/sections/known-gaps/' | relative_url }})
