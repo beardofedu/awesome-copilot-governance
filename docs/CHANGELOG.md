@@ -9,6 +9,10 @@ permalink: /changelog/
 
 Guide updates, including those from the [Copilot Governance Watch](https://github.com/{{ site.github.repository_nwo | default: 'beardofedu/awesome-copilot-governance' }}/blob/main/.github/workflows/copilot-governance-watch.md) workflow, are recorded here, newest first. Product updates link to their official sources and the training pages that were updated.
 
+## 2026-12-03
+
+- **Added** — 17 more GitHub-verified connectors in public preview (including Azure DevOps, Trello, Cypress, Semgrep); Editor preview features policy and individually listed allowlists still apply, and some services have their own requirements ([source](https://github.blog/changelog/2026-12-03-connect-azure-devops-trello-cypress-and-more-to-copilot/)) — Updated: [MCP Governance]({{ '/sections/mcp-governance/' | relative_url }})
+
 ## 2026-12-01
 
 - **Added** — Targeted organization model rules preview closing: no new enablement from December 1, 2026, and GitHub migrates or removes remaining rules on January 12, 2027 ([source](https://github.blog/changelog/2026-12-01-deprecation-of-org-model-targeting-rules-preview/)) — Updated: [Model & Data Governance]({{ '/sections/model-data-governance/' | relative_url }})
