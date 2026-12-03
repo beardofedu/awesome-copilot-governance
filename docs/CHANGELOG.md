@@ -9,6 +9,12 @@ permalink: /changelog/
 
 Guide updates, including those from the [Copilot Governance Watch](https://github.com/{{ site.github.repository_nwo | default: 'beardofedu/awesome-copilot-governance' }}/blob/main/.github/workflows/copilot-governance-watch.md) workflow, are recorded here, newest first. Product updates link to their official sources and the training pages that were updated.
 
+## 2026-12-03
+
+- **Added** — AI credit usage REST API (enterprise, organization, user) now returns per-model raw token counts (`tokenInput`, `tokenOutput`, `tokenImageInput`, `tokenImageOutput`, `tokenCacheRead`, `tokenCacheWrite`), starting with usage on December 1, 2026 ([source](https://github.blog/changelog/2026-12-02-per-model-token-breakdown-in-the-ai-usage-rest-api/)) — Updated: [Visibility & Audit]({{ '/sections/audit-visibility/' | relative_url }})
+- **Added** — Billing usage report REST API endpoints return only the past 24 months from January 1, 2027 ([source](https://github.blog/changelog/2026-12-02-billing-usage-report-api-limited-to-the-past-24-months/)) — Updated: [Visibility & Audit]({{ '/sections/audit-visibility/' | relative_url }})
+- **Corrected** — Usage report `user_id` column is now live (December 2, 2026) for all GitHub Enterprise Cloud account types and standalone GitHub Team organizations; per-row rounding can shift totals slightly ([source](https://github.blog/changelog/2026-12-02-usage-reports-now-include-a-user-id-column/)) — Updated: [Visibility & Audit]({{ '/sections/audit-visibility/' | relative_url }})
+
 ## 2026-12-01
 
 - **Added** — Targeted organization model rules preview closing: no new enablement from December 1, 2026, and GitHub migrates or removes remaining rules on January 12, 2027 ([source](https://github.blog/changelog/2026-12-01-deprecation-of-org-model-targeting-rules-preview/)) — Updated: [Model & Data Governance]({{ '/sections/model-data-governance/' | relative_url }})
