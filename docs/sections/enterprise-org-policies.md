@@ -3,7 +3,7 @@ layout: default
 title: "Enterprise & Org Policies (AI controls)"
 nav_order: 2
 permalink: /sections/enterprise-org-policies/
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Enterprise & Org Policies (AI controls)
@@ -84,6 +84,24 @@ Treat availability as one layer of governance, not the whole control: enabling a
 > - [How policies work for enterprise-assigned users](https://docs.github.com/en/copilot/concepts/policies#how-do-policies-work)
 
 Users who receive Copilot directly from the enterprise (not via an org) aren't covered by "Let organizations decide" — a separate **Policies for enterprise-assigned users** setting decides whether those policies default to enabled or disabled for them. Set that default deliberately so directly assigned users are not an unintended exception to the enterprise’s baseline.
+
+### Platform limits (from January 5, 2027)
+
+> **Official documentation**
+> - [Upcoming GitHub platform limits](https://github.blog/changelog/2026-12-01-upcoming-github-platform-updates-to-protect-the-customer-experience/)
+
+Starting January 5, 2027, GitHub applies soft and hard platform limits on github.com (Free, Team, and Enterprise Cloud) and data-resident ghe.com Enterprise Cloud. GitHub Enterprise Server is not affected.
+
+| Capability | Soft limit | Hard limit |
+|---|---|---|
+| Users per organization | 25,000 | 50,000 |
+| Teams per organization | 25,000 | 50,000 |
+| Organizations per enterprise (Enterprise Cloud) | 500 | 1,000 |
+| Users per enterprise (Enterprise Cloud) | 50,000 | 100,000 |
+
+At a soft limit, admins see in-product banners and email notifications. At a hard limit, existing organizations, users, teams, and resources are not deleted, but actions that increase usage, such as adding a member or creating an organization, may be blocked until usage drops below the limit. Audit logs record when soft and hard limits are reached. Organizations and enterprises already above these limits may receive custom limits.
+
+**Training talking point:** Check org and team counts before a large Copilot seat rollout, because adding members can be blocked at a hard limit.
 
 ### Default availability of new features and models
 
