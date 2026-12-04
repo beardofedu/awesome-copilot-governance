@@ -2,11 +2,11 @@
   "sources": {
     "blog": {
       "reviewed_through": "2026-11-05",
-      "note": "Reviewed the GitHub changelog feed from 2026-11-05 through 2026-11-09; the full GitHub Blog and changelog review window remains incomplete."
+      "note": "Reviewed the GitHub changelog index for 2026-11-05 through 2026-11-30; the GitHub Blog home was not separately reviewed."
     },
     "docs": {
       "reviewed_through": "2026-11-05",
-      "note": "Fully reviewed the GitHub Copilot policy, managed-settings, supported-models, MCP, firewall, content-exclusion, allowlist, and audit-log references."
+      "note": "Reviewed the GitHub Copilot policy, managed-settings, supported-models, MCP, and audit-log references on 2026-12-01. The allowlist and firewall references were only partially read, so the docs review window remains incomplete. The content-exclusion page was read through its agent limitations section; its agent-specific correction is in open PR #375."
     }
   }
 }
