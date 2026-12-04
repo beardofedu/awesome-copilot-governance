@@ -17,6 +17,8 @@ Guide updates, including those from the [Copilot Governance Watch](https://githu
 
 ## 2026-12-01
 
+- **Added** — Claude Opus 4.8 (fast) deprecation effective 2026-11-30, with the default-model-enablement behavior for the replacement model ([source](https://github.blog/changelog/2026-11-30-claude-opus-4-8-fast-deprecated-on-november-30-2026/)) — Updated: [Model & Data Governance]({{ '/sections/model-data-governance/' | relative_url }})
+- **Added** — JetBrains Nov 30 release: Automation preview, Foundry and Azure OpenAI models, GA JetBrains MCP server integration in IDEs 2026.1+, and dropped 2025.2 support; recorded the unspecified policy coverage as a known gap ([source](https://github.blog/changelog/2026-11-30-automation-and-more-in-github-copilot-for-jetbrains/)) — Updated: [Enterprise & Org Policies]({{ '/sections/enterprise-org-policies/' | relative_url }}), [Known Gaps]({{ '/sections/known-gaps/' | relative_url }})
 - **Added** — Targeted organization model rules preview closing: no new enablement from December 1, 2026, and GitHub migrates or removes remaining rules on January 12, 2027 ([source](https://github.blog/changelog/2026-12-01-deprecation-of-org-model-targeting-rules-preview/)) — Updated: [Model & Data Governance]({{ '/sections/model-data-governance/' | relative_url }})
 - **Added** — Platform limits starting January 5, 2027: soft and hard limits for users and teams per organization and organizations and users per enterprise on github.com and ghe.com Enterprise Cloud ([source](https://github.blog/changelog/2026-12-01-upcoming-github-platform-updates-to-protect-the-customer-experience/)) — Updated: [Enterprise & Org Policies]({{ '/sections/enterprise-org-policies/' | relative_url }})
 
