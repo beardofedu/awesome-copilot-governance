@@ -119,11 +119,13 @@ tail -n 40 docs/CHANGELOG.md
 
 For file-path discovery, use `rg --files <path>` (for example, `rg --files docs/`); do not use `git ls-files` or pipe commands together.
 
-### On the first permission denial
+### On a permission denial
 
-If any tool reports `Tool invocation is not allowed by workflow tool permissions` or another explicit workflow permission denial, stop the review immediately. Do not retry the denied operation, probe alternate command forms, or make further retrieval, editing, or shell calls. Repeated denials stop the SDK before it can record a terminal outcome.
+There is one bounded recovery for the first denial: if the rejected `bash` invocation is exactly `git add -- docs/ && git status --short` and the tool explicitly reports a workflow permission denial, the invocation was rejected before execution. Do not retry it or run `git status --short`. Continue any unfinished source review, then follow Step 5's standalone commands after the review is complete. Remember that this recovery has been used and whether the Step 5 branch was already created successfully.
 
-Call the exposed `report_incomplete` safe-output tool with the rejected operation, the observed permission error, any partial review coverage, and which sources remain unreviewed. If only the configured safe-output CLI is exposed, the sole permitted shell call after a denial is `safeoutputs report_incomplete` with a complete inline JSON payload matching its schema. If that transport is unavailable or denied, stop and state that the terminal output could not be recorded; do not probe other transports or claim it succeeded.
+For any other explicit workflow permission denial, or any denial after that recovery, stop the review immediately. Do not retry the denied operation, probe alternate command forms, or make further retrieval, editing, or shell calls. Repeated denials stop the SDK before it can record a terminal outcome. `Tool invocation is not allowed by workflow tool permissions` is an explicit denial.
+
+When stopping, call the exposed `report_incomplete` safe-output tool with the rejected operation, the observed permission error, any partial review coverage, and which sources remain unreviewed. If only the configured safe-output CLI is exposed, the sole permitted shell call after a denial is `safeoutputs report_incomplete` with a complete inline JSON payload matching its schema. If that transport is unavailable or denied, stop and state that the terminal output could not be recorded; do not probe other transports or claim it succeeded.
 
 Leave review coverage dates unchanged for unreviewed sources. Never emit `noop` for this interruption. A single denied shell command does not mean all retrieval paths failed: do not emit `missing_tool` unless the all-paths-failed condition in Step 2 was actually established. An ordinary HTTP/network failure or an actual HTTP 429 is not a workflow permission denial; follow Step 2's fallback and bounded retry rules for those responses.
 
@@ -168,7 +170,7 @@ Maintain a per-source coverage checklist for every source listed under (a) and (
 
 You have two ways to retrieve source content. Use them in this order, starting with the first action of this step:
 
-1. The `web_fetch` **tool call** from the `web-fetch` MCP server, when exposed by the runtime. It is enabled for this workflow and the firewall allows `github.blog`, `docs.github.com`, and the other domains listed below. Make a real call if available; if tool discovery confirms it is absent, record that absence and proceed to the GitHub MCP fallback. For truncated output, continue fetching the same URL with `start_index` and `max_length` until the relevant content has been read; truncation is not a retrieval failure. For an ordinary HTTP/network failure, record the actual error and proceed to the GitHub MCP fallback. For a workflow permission denial, follow the first-denial instruction above.
+1. The `web_fetch` **tool call** from the `web-fetch` MCP server, when exposed by the runtime. It is enabled for this workflow and the firewall allows `github.blog`, `docs.github.com`, and the other domains listed below. Make a real call if available; if tool discovery confirms it is absent, record that absence and proceed to the GitHub MCP fallback. For truncated output, continue fetching the same URL with `start_index` and `max_length` until the relevant content has been read; truncation is not a retrieval failure. For an ordinary HTTP/network failure, record the actual error and proceed to the GitHub MCP fallback. For a workflow permission denial, follow the denial instruction above.
 2. The remote GitHub MCP tools, which can search public source content without network access from the shell. Use this fallback only after `web_fetch` is unavailable or fails:
     - For GitHub Docs, use `search_code` with `repo:github/docs`.
     - For a Blog or changelog entry:
@@ -281,7 +283,7 @@ Before ending, select and emit a terminal safe output: create a pull request for
 
 ## Step 5 — Open the pull request
 
-Before calling `create_pull_request`, prepare a local branch and commit. From the repository root, run each line below in a separate `bash` tool call:
+Only after completing the source review and classification, prepare a local branch and commit before calling `create_pull_request`. From the repository root, run each line below in a separate `bash` tool call; never combine them with `&&` or add a `git status` command:
 
 ```bash
 git checkout -b governance/watch-${{ github.run_id }}
@@ -290,7 +292,7 @@ git commit -m "Update Copilot governance documentation"
 git branch --show-current
 ```
 
-Use the fixed commit message above: the SDK permission matcher rejects shell metacharacters such as `&`, `<`, and `>` even inside quoted Git arguments. Put descriptive change details in the PR title and body instead. Pass the branch name returned by `git branch --show-current` as the `branch` parameter to `create_pull_request`; never use `main` or the base branch. Do not push or change remotes; the safe-output tool handles publication.
+If the Step 5 branch was already created successfully before the bounded denial recovery, skip the `git checkout -b` command and continue with `git add -- docs/`. Use the fixed commit message above: the SDK permission matcher rejects shell metacharacters such as `&`, `<`, and `>` even inside quoted Git arguments. Put descriptive change details in the PR title and body instead. Pass the branch name returned by `git branch --show-current` as the `branch` parameter to `create_pull_request`; never use `main` or the base branch. Do not push or change remotes; the safe-output tool handles publication.
 
 Immediately before calling `create_pull_request`, re-list open `[governance]` pull requests once more. If one now covers any change in your diff, drop that exact change; if nothing remains, emit **noop** instead.
 
