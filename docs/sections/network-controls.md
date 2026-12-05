@@ -19,6 +19,8 @@ The `/meta` query doesn't cover everything. Per the reference, also allow these 
 - **Usage metrics report downloads** use `copilot-reports.github.com`, with fallback hosts `copilot-reports-*.b01.azurefd.net` and `usagereports*.blob.core.windows.net`.
 - **GHE.com** needs `*.SUBDOMAIN.ghe.com` and `SUBDOMAIN.ghe.com`; client experimentation (`default.exp-tas.com`) is disabled there, and Individual-plan routing isn't supported.
 
+**Copilot voice features (CLI and Copilot app):** these run a speech-to-text model locally through Foundry Local, but query the model catalog and download models over outbound requests. Behind a restrictive proxy, also allow `https://ai.azure.com` (model catalog), `https://api.catalog.azureml.ms` (region detection for downloads), `https://*.api.azureml.ms` (regional catalog endpoints) and `https://amlwlrt4*.blob.core.windows.net` (model downloads from regional Azure Blob Storage; the wildcard matches the regional storage accounts, and the account depends on the Azure region closest to the user) ([source](https://docs.github.com/en/copilot/reference/copilot-allowlist-reference)). If you block these hosts, voice features can't fetch their model; the docs don't state how the features behave in that case.
+
 ### Subscription-based network routing (block non-enterprise Copilot plans at the firewall)
 > **Official documentation**
 > - [Manage network access for GitHub Copilot](https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-for-enterprise/manage-access/manage-network-access)
