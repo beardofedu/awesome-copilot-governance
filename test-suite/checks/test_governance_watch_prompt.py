@@ -151,13 +151,14 @@ class GovernanceWatchPromptTests(unittest.TestCase):
         self.assertIn("needs.pre_activation.outputs.activated == 'true'", activation)
         self.assertIn('GH_AW_REQUIRED_ROLES: "admin,maintainer,write"', LOCK)
 
-    def test_first_permission_denial_stops_with_incomplete_coverage(self):
-        denial = EXECUTION_CONTRACT.split("### On the first permission denial\n", 1)[1]
+    def test_permission_denial_stops_with_incomplete_coverage(self):
+        denial = EXECUTION_CONTRACT.split("### On a permission denial\n", 1)[1]
         for instruction in (
             "Tool invocation is not allowed by workflow tool permissions",
+            "For any other explicit workflow permission denial, or any denial after that recovery",
             "stop the review immediately",
             "Do not retry the denied operation, probe alternate command forms",
-            "Call the exposed `report_incomplete` safe-output tool",
+            "When stopping, call the exposed `report_incomplete` safe-output tool",
             "the rejected operation, the observed permission error",
             "any partial review coverage, and which sources remain unreviewed",
             "the sole permitted shell call after a denial is `safeoutputs report_incomplete`",
@@ -171,9 +172,30 @@ class GovernanceWatchPromptTests(unittest.TestCase):
                 self.assertIn(instruction, denial)
         retrieval = PROMPT.split("## Step 2", 1)[1].split("## Step 3", 1)[0]
         self.assertIn(
-            "For a workflow permission denial, follow the first-denial instruction above",
+            "For a workflow permission denial, follow the denial instruction above",
             retrieval,
         )
+
+    def test_rejected_compound_git_command_has_one_bounded_recovery(self):
+        denial = EXECUTION_CONTRACT.split("### On a permission denial\n", 1)[1]
+        for instruction in (
+            "one bounded recovery for the first denial",
+            "exactly `git add -- docs/ && git status --short`",
+            "the tool explicitly reports a workflow permission denial",
+            "the invocation was rejected before execution",
+            "Do not retry it or run `git status --short`",
+            "Continue any unfinished source review",
+            "after the review is complete",
+            "whether the Step 5 branch was already created successfully",
+            "any denial after that recovery",
+        ):
+            with self.subTest(instruction=instruction):
+                self.assertIn(instruction, denial)
+        self.assertIn(
+            "skip the `git checkout -b` command and continue with `git add -- docs/`",
+            PR_INSTRUCTIONS,
+        )
+        self.assertIn("never combine them with `&&`", PR_INSTRUCTIONS)
 
     def test_review_windows_use_per_source_coverage_state(self):
         for instruction in (
@@ -339,7 +361,7 @@ class GovernanceWatchPromptTests(unittest.TestCase):
             "redirection, command substitution, or inline interpreters",
             "Read local files with `cat` or `grep`",
             "Do not use `sed` or Python",
-            "If any tool reports",
+            "For any other explicit workflow permission denial, or any denial after that recovery",
             "stop the review immediately",
             "Do not retry the denied operation",
             "`report_incomplete`",
