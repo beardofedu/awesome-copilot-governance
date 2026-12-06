@@ -59,7 +59,6 @@ tools:
   edit: null
   web-fetch: {}
   bash:
-    - "curl"
     - "sleep"
     - "date *"
     - "ls *"
@@ -116,16 +115,17 @@ rg -n -i 'permissions' docs/sections/
 rg --files docs/
 head -n 60 docs/CHANGELOG.md
 tail -n 40 docs/CHANGELOG.md
-curl --fail --silent --show-error --location --connect-timeout 15 --max-time 60 'https://github.blog/changelog/feed/'
 ```
 
 For file-path discovery, use `rg --files <path>` (for example, `rg --files docs/`); do not use `git ls-files` or pipe commands together.
 
-### On the first permission denial
+### On a permission denial
 
-If any tool reports `Tool invocation is not allowed by workflow tool permissions` or another explicit workflow permission denial, stop the review immediately. Do not retry the denied operation, probe alternate command forms, or make further retrieval, editing, or shell calls. Repeated denials stop the SDK before it can record a terminal outcome.
+There is one bounded recovery for the first denial: if the rejected `bash` invocation is exactly `git add -- docs/ && git status --short` and the tool explicitly reports a workflow permission denial, the invocation was rejected before execution. Do not retry it or run `git status --short`. Continue any unfinished source review, then follow Step 5's standalone commands after the review is complete. Remember that this recovery has been used and whether the Step 5 branch was already created successfully.
 
-Call the exposed `report_incomplete` safe-output tool with the rejected operation, the observed permission error, any partial review coverage, and which sources remain unreviewed. If only the configured safe-output CLI is exposed, the sole permitted shell call after a denial is `safeoutputs report_incomplete` with a complete inline JSON payload matching its schema. If that transport is unavailable or denied, stop and state that the terminal output could not be recorded; do not probe other transports or claim it succeeded.
+For any other explicit workflow permission denial, or any denial after that recovery, stop the review immediately. Do not retry the denied operation, probe alternate command forms, or make further retrieval, editing, or shell calls. Repeated denials stop the SDK before it can record a terminal outcome. `Tool invocation is not allowed by workflow tool permissions` is an explicit denial.
+
+When stopping, call the exposed `report_incomplete` safe-output tool with the rejected operation, the observed permission error, any partial review coverage, and which sources remain unreviewed. If only the configured safe-output CLI is exposed, the sole permitted shell call after a denial is `safeoutputs report_incomplete` with a complete inline JSON payload matching its schema. If that transport is unavailable or denied, stop and state that the terminal output could not be recorded; do not probe other transports or claim it succeeded.
 
 Leave review coverage dates unchanged for unreviewed sources. Never emit `noop` for this interruption. A single denied shell command does not mean all retrieval paths failed: do not emit `missing_tool` unless the all-paths-failed condition in Step 2 was actually established. An ordinary HTTP/network failure or an actual HTTP 429 is not a workflow permission denial; follow Step 2's fallback and bounded retry rules for those responses.
 
@@ -168,11 +168,10 @@ Review both of these, restricted to the window from Step 1.
 
 Maintain a per-source coverage checklist for every source listed under (a) and (b), plus each applicable known gap. For each source, record the full review window, whether the relevant content was actually read, and its classification. A successful HTTP response, page title, or initial excerpt is not a completed review; continue reading paginated or truncated results as needed. Do not stop after reviewing only one source: finish all reachable source checks before classifying changes or deciding on a terminal output. If a retrieval path fails, continue with the other sources and the specified fallbacks.
 
-You have three ways to retrieve source content. Use them in this order, starting with the first action of this step:
+You have two ways to retrieve source content. Use them in this order, starting with the first action of this step:
 
-1. The `web_fetch` **tool call**, when exposed by the runtime. It is enabled for this workflow and the firewall allows `github.blog`, `docs.github.com`, and the other domains listed below. Make a real call if available; if tool discovery confirms it is absent, record that absence and proceed to `curl` rather than stopping.
-2. Run `curl --fail --silent --show-error --location --connect-timeout 15 --max-time 60 'https://…'` through `bash` for the official source URL. Run each request as a standalone `bash` tool call; do not pipe its output or chain it with other shell commands. The command is allowed by this workflow; the network firewall still restricts destinations. Use this fallback when `web_fetch` is absent or fails. Read the returned content directly, without shell redirection or a parser. For an ordinary HTTP/network failure, record the actual error and proceed to the GitHub MCP fallback. For a workflow permission denial, follow the first-denial instruction above; do not assume a prior run's permission denial still applies.
-3. The remote GitHub MCP tools, which can search public source content without network access from the shell. Use this fallback only after both `web_fetch` and `curl` are unavailable or fail:
+1. The `web_fetch` **tool call** from the `web-fetch` MCP server, when exposed by the runtime. It is enabled for this workflow and the firewall allows `github.blog`, `docs.github.com`, and the other domains listed below. Make a real call if available; if tool discovery confirms it is absent, record that absence and proceed to the GitHub MCP fallback. For truncated output, continue fetching the same URL with `start_index` and `max_length` until the relevant content has been read; truncation is not a retrieval failure. For an ordinary HTTP/network failure, record the actual error and proceed to the GitHub MCP fallback. For a workflow permission denial, follow the denial instruction above.
+2. The remote GitHub MCP tools, which can search public source content without network access from the shell. Use this fallback only after `web_fetch` is unavailable or fails:
     - For GitHub Docs, use `search_code` with `repo:github/docs`.
     - For a Blog or changelog entry:
         1. Use `search_repositories` scoped to the `github` organization to identify public repositories that might host the entry.
@@ -188,11 +187,11 @@ You have three ways to retrieve source content. Use them in this order, starting
 
 Rules:
 
-- Use `curl` only for source retrieval, not to call authenticated APIs or mutate remote resources. Never send credentials, repository file contents, or cache-memory notes in requests.
+- Do not fetch URLs through `bash` or use `curl`: the SDK may deny the separate URL permission even when the shell command is allowed. Never send credentials, repository file contents, or cache-memory notes in requests.
 - Write files with the file-editing tool rather than shell redirection or heredocs, which the sandbox denies.
 - If the required GitHub MCP search tool is absent, treat the GitHub MCP fallback as failed and include that absence in the `missing_tool` report.
 - GitHub `search_code` has a strict secondary rate limit, and a 429 response says when to retry. Keep fallback searches few and targeted, and never fire several in parallel. On a 429, do not report `missing_tool` immediately. Continue with other work that does not need search, such as reading the site, the calendar, or sources already fetched. Use `sleep <remaining-seconds>` through `bash` if needed to wait out the stated interval; never retry early if waiting is denied. Retry the rate-limited query once after the stated interval. Treat the fallback as failed only if that retry also fails, and quote both errors. If the wait cannot be completed within this run, report the review as incomplete rather than claiming the retry failed.
-- Only report `missing_tool` via the safe-output if all three retrieval paths are unavailable or fail, and say which error or confirmed tool absence each one returned. Then call `report_incomplete` with the retrieval blocker, observed errors, and any partial review coverage; `missing_tool` is diagnostic, not a terminal safe output. If retrieval failures prevent completing the review, also call `report_incomplete` before ending; `missing_tool` alone is not a terminal safe output.
+- Only report `missing_tool` via the safe-output if both retrieval paths are unavailable or fail, and say which error or confirmed tool absence each one returned. Then call `report_incomplete` with the retrieval blocker, observed errors, and any partial review coverage; `missing_tool` is diagnostic, not a terminal safe output. If retrieval failures prevent completing the review, also call `report_incomplete` before ending; `missing_tool` alone is not a terminal safe output.
 - Never infer that fetching is impossible from a prior run's notes; tool availability changes between runs, so always try the available retrieval paths yourself.
 - Before a terminal output, verify from the checklist that every applicable source's full window was reviewed. Do not emit `report_incomplete` merely because the review is still partial or no updates have been found; continue while sources remain reachable. Use it only when a concrete blocker or interruption prevents finishing, and leave the coverage date unchanged for any source not fully reviewed.
 
@@ -278,13 +277,13 @@ Do not touch files outside `docs/`. Calendar-only PRs do not need a site changel
 
 ## Completion signal
 
-Before ending, select and emit a terminal safe output: create a pull request for actionable changes, or emit `noop` when the review found none. Use `missing_tool` only when all three retrieval paths failed or were unavailable, then call `report_incomplete` with the retrieval errors, any partial review coverage, and which sources remain unreviewed. A `missing_tool` report is diagnostic, not terminal: after reporting it, emit `report_incomplete` with the failed retrieval paths and which sources remain unreviewed. `missing_tool` is diagnostic, not a terminal safe output; never end after that call alone. Reserve `report_incomplete` for an interruption or blocker that prevented reaching one of those outcomes, including unavailable retrieval tools; do not use it for an empty diff, an ambiguous source, or a source that can be documented as a known gap. Never end with only a diagnostic report or a prose summary, and never emit `noop` for a blocked review.
+Before ending, select and emit a terminal safe output: create a pull request for actionable changes, or emit `noop` when the review found none. Use `missing_tool` only when both retrieval paths failed or were unavailable, then call `report_incomplete` with the retrieval errors, any partial review coverage, and which sources remain unreviewed. A `missing_tool` report is diagnostic, not terminal: after reporting it, emit `report_incomplete` with the failed retrieval paths and which sources remain unreviewed. `missing_tool` is diagnostic, not a terminal safe output; never end after that call alone. Reserve `report_incomplete` for an interruption or blocker that prevented reaching one of those outcomes, including unavailable retrieval tools; do not use it for an empty diff, an ambiguous source, or a source that can be documented as a known gap. Never end with only a diagnostic report or a prose summary, and never emit `noop` for a blocked review.
 
 `missing_tool` is diagnostic only, not a terminal safe output. If retrieval failures prevent completing the review, call `report_incomplete` even if you already emitted `missing_tool`. Include the failed retrieval paths, their observed errors, and which sources remain unreviewed; do not claim a rate limit without an actual rate-limit response. Leave review coverage dates unchanged for unreviewed sources, and do not emit `noop` to hide a blocked review. A final text response or cache-memory note does not replace a terminal safe-output tool call.
 
 ## Step 5 — Open the pull request
 
-Before calling `create_pull_request`, prepare a local branch and commit. From the repository root, run each line below in a separate `bash` tool call:
+Only after completing the source review and classification, prepare a local branch and commit before calling `create_pull_request`. From the repository root, run each line below in a separate `bash` tool call; never combine them with `&&` or add a `git status` command:
 
 ```bash
 git checkout -b governance/watch-${{ github.run_id }}
@@ -293,7 +292,7 @@ git commit -m "Update Copilot governance documentation"
 git branch --show-current
 ```
 
-Use the fixed commit message above: the SDK permission matcher rejects shell metacharacters such as `&`, `<`, and `>` even inside quoted Git arguments. Put descriptive change details in the PR title and body instead. Pass the branch name returned by `git branch --show-current` as the `branch` parameter to `create_pull_request`; never use `main` or the base branch. Do not push or change remotes; the safe-output tool handles publication.
+If the Step 5 branch was already created successfully before the bounded denial recovery, skip the `git checkout -b` command and continue with `git add -- docs/`. Use the fixed commit message above: the SDK permission matcher rejects shell metacharacters such as `&`, `<`, and `>` even inside quoted Git arguments. Put descriptive change details in the PR title and body instead. Pass the branch name returned by `git branch --show-current` as the `branch` parameter to `create_pull_request`; never use `main` or the base branch. Do not push or change remotes; the safe-output tool handles publication.
 
 Immediately before calling `create_pull_request`, re-list open `[governance]` pull requests once more. If one now covers any change in your diff, drop that exact change; if nothing remains, emit **noop** instead.
 

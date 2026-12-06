@@ -3,7 +3,7 @@ layout: default
 title: "Known Gaps to Verify"
 nav_order: 14
 permalink: /sections/known-gaps/
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-06
 ---
 
 # Known Gaps to Verify
@@ -58,10 +58,10 @@ The reference now documents the value format: `true` restricts all five categori
 ### Server-to-server authentication for Copilot SDK apps
 
 > **Official documentation**
-> - [Server-to-server authentication](https://github.blog/changelog/2026-10-27-github-copilot-supports-server-to-server-authentication)
+> - [Server-to-server authentication (GA)](https://github.blog/changelog/2026-12-03-github-copilot-server-to-server-authentication-is-now-generally-available/)
 > - [Reviewing audit logs for GitHub Copilot](https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-for-enterprise/review-audit-logs)
 
-Public preview: GitHub Apps installed on organizations can make Copilot SDK requests without a signed-in user. Requests are attributed and billed to the organization that owns the app installation; that organization's model policies, budgets, and spending controls apply. AI usage CSV reports identify the app through `app_client_id`. The post does not specify whether these requests appear in audit logs.
+Generally available since December 3, 2026 (preview users need no setup changes): GitHub Apps installed on organizations can make Copilot SDK requests without a signed-in user. Requests are attributed and billed to the organization that owns the app installation; that organization's model policies, budgets, and spending controls apply. AI usage CSV reports identify the app through `app_client_id`. The post does not specify whether these requests appear in audit logs.
 
 ### Copilot Memory policy on GitHub Mobile
 
@@ -94,6 +94,13 @@ The built-in Xcode coding assistant is in public preview starting with Xcode 27.
 > - [GitHub Copilot in JetBrains, Ignite releases](https://github.blog/changelog/2026-11-17-github-copilot-in-jetbrains-ignite-releases/)
 
 The Nov 17 JetBrains release adds **cloud sandbox** and **remote access** (opt-in, so Copilot chats can be reached from other clients such as VS Code and the Copilot app), both in public preview and rolling out in phases. The announcement does not say which enterprise policies or managed settings govern these preview features in JetBrains. Review the plan's policies and the [managed settings client table]({{ '/sections/managed-settings/#supported-keys' | relative_url }}) before enabling them broadly.
+
+### GitHub Copilot in JetBrains Automation and Foundry models
+
+> **Official source**
+> - [Automation and more in GitHub Copilot for JetBrains](https://github.blog/changelog/2026-11-30-automation-and-more-in-github-copilot-for-jetbrains/)
+
+The Nov 30 JetBrains release adds **Automation** (scheduled tasks, public preview) and **Microsoft Foundry and Azure OpenAI models** in the Copilot agent. The announcement does not say which enterprise policies or managed settings govern scheduled tasks or these model sources. Review the plan's policies and model settings before enabling them broadly.
 
 ### Azure DevOps integration in the Copilot app
 

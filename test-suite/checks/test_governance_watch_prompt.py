@@ -96,8 +96,7 @@ class GovernanceWatchPromptTests(unittest.TestCase):
                 grants = {f"shell({executable})", f"shell({executable}:*)"}
                 self.assertTrue(grants & allowed, f"No SDK grant for {command}")
                 self.assertTrue(grants & sidecar_allowed, f"No sidecar grant for {command}")
-        self.assertEqual(executables, {"date", "ls", "cat", "grep", "rg", "head", "tail", "curl"})
-        self.assertIn("--connect-timeout 15 --max-time 60", commands)
+        self.assertEqual(executables, {"date", "ls", "cat", "grep", "rg", "head", "tail"})
 
     def test_file_path_discovery_uses_an_allowed_single_command(self):
         commands = EXECUTION_CONTRACT.split("```bash\n", 1)[1].split("```", 1)[0]
@@ -118,7 +117,7 @@ class GovernanceWatchPromptTests(unittest.TestCase):
             if value == "--allow-tool"
         }
         expected_shell = {
-            "shell(cat)", "shell(curl:*)", "shell(date)", "shell(echo)",
+            "shell(cat)", "shell(date)", "shell(echo)",
             "shell(find)", "shell(git add:*)", "shell(git branch:*)",
             "shell(git checkout:*)", "shell(git commit:*)", "shell(git merge:*)",
             "shell(git rm:*)", "shell(git status)", "shell(git switch:*)",
@@ -152,13 +151,14 @@ class GovernanceWatchPromptTests(unittest.TestCase):
         self.assertIn("needs.pre_activation.outputs.activated == 'true'", activation)
         self.assertIn('GH_AW_REQUIRED_ROLES: "admin,maintainer,write"', LOCK)
 
-    def test_first_permission_denial_stops_with_incomplete_coverage(self):
-        denial = EXECUTION_CONTRACT.split("### On the first permission denial\n", 1)[1]
+    def test_permission_denial_stops_with_incomplete_coverage(self):
+        denial = EXECUTION_CONTRACT.split("### On a permission denial\n", 1)[1]
         for instruction in (
             "Tool invocation is not allowed by workflow tool permissions",
+            "For any other explicit workflow permission denial, or any denial after that recovery",
             "stop the review immediately",
             "Do not retry the denied operation, probe alternate command forms",
-            "Call the exposed `report_incomplete` safe-output tool",
+            "When stopping, call the exposed `report_incomplete` safe-output tool",
             "the rejected operation, the observed permission error",
             "any partial review coverage, and which sources remain unreviewed",
             "the sole permitted shell call after a denial is `safeoutputs report_incomplete`",
@@ -172,13 +172,30 @@ class GovernanceWatchPromptTests(unittest.TestCase):
                 self.assertIn(instruction, denial)
         retrieval = PROMPT.split("## Step 2", 1)[1].split("## Step 3", 1)[0]
         self.assertIn(
-            "Run each request as a standalone `bash` tool call",
+            "For a workflow permission denial, follow the denial instruction above",
             retrieval,
         )
+
+    def test_rejected_compound_git_command_has_one_bounded_recovery(self):
+        denial = EXECUTION_CONTRACT.split("### On a permission denial\n", 1)[1]
+        for instruction in (
+            "one bounded recovery for the first denial",
+            "exactly `git add -- docs/ && git status --short`",
+            "the tool explicitly reports a workflow permission denial",
+            "the invocation was rejected before execution",
+            "Do not retry it or run `git status --short`",
+            "Continue any unfinished source review",
+            "after the review is complete",
+            "whether the Step 5 branch was already created successfully",
+            "any denial after that recovery",
+        ):
+            with self.subTest(instruction=instruction):
+                self.assertIn(instruction, denial)
         self.assertIn(
-            "For a workflow permission denial, follow the first-denial instruction above",
-            retrieval,
+            "skip the `git checkout -b` command and continue with `git add -- docs/`",
+            PR_INSTRUCTIONS,
         )
+        self.assertIn("never combine them with `&&`", PR_INSTRUCTIONS)
 
     def test_review_windows_use_per_source_coverage_state(self):
         for instruction in (
@@ -242,7 +259,7 @@ class GovernanceWatchPromptTests(unittest.TestCase):
         for instruction in (
             "create a pull request for actionable changes",
             "emit `noop` when the review found none",
-            "`missing_tool` only when all three retrieval paths failed or were unavailable",
+            "`missing_tool` only when both retrieval paths failed or were unavailable",
             "`report_incomplete` for an interruption or blocker",
         ):
             with self.subTest(instruction=instruction):
@@ -314,22 +331,18 @@ class GovernanceWatchPromptTests(unittest.TestCase):
             with self.subTest(instruction=instruction):
                 self.assertIn(instruction, COMPLETION_SIGNAL)
 
-    def test_retrieval_fallback_uses_allowed_curl(self):
+    def test_retrieval_uses_paginated_web_fetch_and_github_fallback(self):
         frontmatter, body = PROMPT.split("---", 2)[1:]
-        self.assertIn('    - "curl"\n', frontmatter)
+        self.assertNotIn('    - "curl"\n', frontmatter)
         retrieval = body.split("## Step 2 — Review the sources\n", 1)[1]
         web_fetch = retrieval.index("1. The `web_fetch`")
-        curl = retrieval.index("2. Run `curl --fail")
-        github = retrieval.index("3. The remote GitHub MCP tools")
-        self.assertLess(web_fetch, curl)
-        self.assertLess(curl, github)
-        self.assertIn("--connect-timeout 15 --max-time 60", retrieval)
-        self.assertIn(
-            "Run each request as a standalone `bash` tool call; "
-            "do not pipe its output or chain it with other shell commands.",
-            retrieval,
-        )
-        self.assertNotIn("Do **not** try to fetch URLs from `bash`", body)
+        github = retrieval.index("2. The remote GitHub MCP tools")
+        self.assertLess(web_fetch, github)
+        self.assertIn("from the `web-fetch` MCP server", retrieval)
+        self.assertIn("`start_index` and `max_length`", retrieval)
+        self.assertIn("truncation is not a retrieval failure", retrieval)
+        self.assertIn("only after `web_fetch` is unavailable or fails", retrieval)
+        self.assertIn("Do not fetch URLs through `bash` or use `curl`", retrieval)
         self.assertIn("using the retrieval order in Step 2", body)
         self.assertIn("Never send credentials, repository file contents", body)
 
@@ -348,7 +361,7 @@ class GovernanceWatchPromptTests(unittest.TestCase):
             "redirection, command substitution, or inline interpreters",
             "Read local files with `cat` or `grep`",
             "Do not use `sed` or Python",
-            "If any tool reports",
+            "For any other explicit workflow permission denial, or any denial after that recovery",
             "stop the review immediately",
             "Do not retry the denied operation",
             "`report_incomplete`",
@@ -361,7 +374,7 @@ class GovernanceWatchPromptTests(unittest.TestCase):
         bash = frontmatter.split("  bash:\n", 1)[1].split("  github:\n", 1)[0]
         self.assertEqual(
             [json.loads(line.strip()[2:]) for line in bash.splitlines()],
-            ["curl", "sleep", "date *", "ls *", "cat *", "grep *", "rg *", "find *"],
+            ["sleep", "date *", "ls *", "cat *", "grep *", "rg *", "find *"],
         )
 
     def test_compiled_runtime_allows_retrieval_and_rate_limit_wait(self):
@@ -371,9 +384,10 @@ class GovernanceWatchPromptTests(unittest.TestCase):
         self.assertIn(
             {"name": "web-fetch", "tools": ["web_fetch"]}, manifest["mcp_servers"]
         )
-        for tool in ("web-fetch", "shell(curl:*)", "shell(sleep)"):
+        for tool in ("web-fetch", "shell(sleep)"):
             with self.subTest(tool=tool):
                 self.assertIn(tool, config["permissions"]["allowedTools"])
+        self.assertNotIn("shell(curl:*)", config["permissions"]["allowedTools"])
 
     def test_retrieval_failure_paths_require_terminal_incomplete_output(self):
         source_review = PROMPT.split("## Step 2", 1)[1].split("## Step 3", 1)[0]
@@ -381,7 +395,7 @@ class GovernanceWatchPromptTests(unittest.TestCase):
             "\n### a.", 1
         )[0]
         self.assertIn(
-            "all three retrieval paths are unavailable or fail", retrieval_rules
+            "both retrieval paths are unavailable or fail", retrieval_rules
         )
         self.assertIn(
             "Then call `report_incomplete` with the retrieval blocker", retrieval_rules

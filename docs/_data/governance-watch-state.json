@@ -1,12 +1,12 @@
 {
   "sources": {
     "blog": {
-      "reviewed_through": "2026-11-05",
-      "note": "Reviewed the GitHub changelog feed from 2026-11-05 through 2026-11-09; the full GitHub Blog and changelog review window remains incomplete."
+      "reviewed_through": "2026-12-03",
+      "note": "Reviewed the GitHub changelog index and feed (entries from 2026-11-22 through 2026-12-04) and the GitHub Blog home (posts through 2026-12-02) on 2026-12-06. The Dec 4 VS Code November releases entry was read only from the feed summary."
     },
     "docs": {
       "reviewed_through": "2026-11-05",
-      "note": "Fully reviewed the GitHub Copilot policy, managed-settings, supported-models, MCP, firewall, content-exclusion, allowlist, and audit-log references."
+      "note": "Reviewed the GitHub Copilot policy, managed-settings, supported-models, MCP, and audit-log references on 2026-12-01. The allowlist and firewall references were only partially read, so the docs review window remains incomplete. The content-exclusion page was read through its agent limitations section; its agent-specific correction is in open PR #375."
     }
   }
 }

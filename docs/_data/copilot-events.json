@@ -181,6 +181,18 @@
       "end_date": "2026-12-15"
     },
     {
+      "name": "Copilot Day",
+      "source": "https://github.com/resources/events",
+      "start_date": "2026-12-15",
+      "end_date": "2026-12-15"
+    },
+    {
+      "name": "Building for the Frontier Firm: What's Next for GitHub + AI",
+      "source": "https://github.com/resources/events",
+      "start_date": "2026-12-17",
+      "end_date": "2026-12-17"
+    },
+    {
       "name": "Building the agentic SDLC (December 2)",
       "source": "https://github.com/resources/events",
       "start_date": "2026-12-02",
