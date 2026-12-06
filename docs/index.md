@@ -39,7 +39,7 @@ permalink: /
 | [**Network controls**]({{ '/sections/network-controls/' | relative_url }}) | IP allow lists, subscription routing, cloud agent firewall | Access to GitHub/Copilot infra |
 | [**Visibility/audit**]({{ '/sections/audit-visibility/' | relative_url }}) | Audit log, streaming, usage metrics | Governance/monitoring, not prevention |
 
-> **Golden rule for conflicts:** enterprise beats org; across multiple orgs in one enterprise, least-restrictive usually wins *except* for a sensitive shortlist; across multiple enterprises, most-restrictive wins.
+> **Golden rule for conflicts:** enterprise beats org; across multiple orgs in one enterprise, least-restrictive usually wins *except* for a sensitive shortlist; across multiple enterprises, most-restrictive usually wins *except* AI credit paid usage (applies per enterprise, not per user) and GitHub Spark.
 
 ## Sections
 

@@ -9,6 +9,14 @@ permalink: /changelog/
 
 Guide updates, including those from the [Copilot Governance Watch](https://github.com/{{ site.github.repository_nwo | default: 'beardofedu/awesome-copilot-governance' }}/blob/main/.github/workflows/copilot-governance-watch.md) workflow, are recorded here, newest first. Product updates link to their official sources and the training pages that were updated.
 
+## 2026-12-06
+
+- **Corrected** — Copilot server-to-server authentication is now generally available (December 3, 2026); preview users need no setup changes ([source](https://github.blog/changelog/2026-12-03-github-copilot-server-to-server-authentication-is-now-generally-available/)) — Updated: [Model & Data Governance]({{ '/sections/model-data-governance/' | relative_url }}), [Visibility & Audit]({{ '/sections/audit-visibility/' | relative_url }}), [Known Gaps]({{ '/sections/known-gaps/' | relative_url }})
+- **Added** — Copilot code review dependency vulnerability and license scans (public preview, off by default; configured under Settings → Copilot → Code review; the license scan uses a built-in allowed-license set, not the enterprise license policy) ([source](https://github.blog/changelog/2026-12-03-copilot-code-review-dependency-scans/)) — Updated: [Enterprise & Org Policies]({{ '/sections/enterprise-org-policies/' | relative_url }})
+- **Added** — Copilot usage metrics API per-user `pull_requests` activity in user-level 1-day and 28-day reports, with attribution caveats ([source](https://github.blog/changelog/2026-12-04-copilot-usage-metrics-api-adds-pull-request-activity-to-user-reports/)) — Updated: [Visibility & Audit]({{ '/sections/audit-visibility/' | relative_url }})
+- **Corrected** — Policy conflicts across multiple enterprises: most-restrictive usually wins, except AI credit paid usage (applies per enterprise, not per user) and GitHub Spark ([source](https://docs.github.com/en/copilot/reference/enterprise-administrators/policy-conflicts)) — Updated: [Mental Model]({{ '/sections/mental-model/' | relative_url }}), [Model & Data Governance]({{ '/sections/model-data-governance/' | relative_url }}), [Home]({{ '/' | relative_url }})
+- **Added** — Event calendar: Copilot Day (December 15, 2026) and "Building for the Frontier Firm: What's Next for GitHub + AI" (December 17, 2026) ([source](https://github.com/resources/events)) — Updated: event calendar data only
+
 ## 2026-12-03
 
 - **Added** — 17 more GitHub-verified connectors in public preview (including Azure DevOps, Trello, Cypress, Semgrep); Editor preview features policy and individually listed allowlists still apply, and some services have their own requirements ([source](https://github.blog/changelog/2026-12-03-connect-azure-devops-trello-cypress-and-more-to-copilot/)) — Updated: [MCP Governance]({{ '/sections/mcp-governance/' | relative_url }})
