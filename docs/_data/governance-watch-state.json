@@ -1,8 +1,8 @@
 {
   "sources": {
     "blog": {
-      "reviewed_through": "2026-12-03",
-      "note": "Reviewed the GitHub changelog index (entries from 2026-11-04 through 2026-12-02) and the GitHub Blog home through 2026-12-02."
+      "reviewed_through": "2026-12-06",
+      "note": "Reviewed the GitHub changelog index and feed (entries from 2026-11-22 through 2026-12-04) and the GitHub Blog home (posts through 2026-12-02) on 2026-12-06. The Dec 4 VS Code November releases entry was read only from the feed summary."
     },
     "docs": {
       "reviewed_through": "2026-11-05",
