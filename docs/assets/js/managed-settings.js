@@ -4,16 +4,16 @@
   var reference = 'https://docs.github.com/en/copilot/reference/enterprise-administrators/enterprise-managed-settings';
   var groups = [
     { id: 'defaults', title: '1. Conversation defaults', help: 'Choose defaults, not a model-access policy. Users can still change models per conversation. Auto tier applies only when the selected model is auto. Auto tier needs CLI 1.0.87-0+ or VS Code 1.140.0+.' },
-    { id: 'permissions', title: '2. Permissions and computer use', help: 'Granular rules: CLI, Copilot app, and VS Code Agent Host only. Deny beats ask, which beats allow. Managed ask rules require fresh approval; unmatched supported operations require approval once a rule or allowlist is defined. Bypass controls also support other VS Code sessions and JetBrains, but not cloud agent.' },
-    { id: 'plugins', title: '3. Plugins and marketplaces', help: 'Supported across CLI, VS Code, Copilot app, cloud agent, and JetBrains. Examples are placeholders, not enterprise recommendations. Advanced JSON editors expose every documented marketplace source type.' },
-    { id: 'mcp', title: '4. MCP servers', help: 'Deny rules win. Built-in first-party servers are exempt. Allowlisting is not supported by cloud agent. Every matcher must contain exactly one of serverName, serverUrl, or serverCommand. Prefer URL or command matching: users choose server names.' },
+    { id: 'permissions', title: '2. Permissions and computer use', help: 'Granular rules: CLI, Copilot app, VS Code Agent Host, and cloud sandbox; not cloud GitHub Actions. Deny beats ask, which beats allow. Managed ask rules require fresh approval; unmatched supported operations require approval once a rule or allowlist is defined. Bypass controls also support other VS Code sessions and JetBrains.' },
+    { id: 'plugins', title: '3. Plugins and marketplaces', help: 'Marketplace/plugin keys support CLI, VS Code, Copilot app, cloud GitHub Actions, and JetBrains, not cloud sandbox. Strict customization explicitly supports VS Code Agent Host; other clients are unspecified. Examples are placeholders, not enterprise recommendations. Advanced JSON editors expose every documented marketplace source type.' },
+    { id: 'mcp', title: '4. MCP servers', help: 'Deny rules win. Built-in first-party servers are exempt. Cloud sandbox supports allow/deny lists; cloud GitHub Actions does not. Every matcher must contain exactly one of serverName, serverUrl, or serverCommand. Prefer URL or command matching: users choose server names.' },
     { id: 'sandbox', title: '5. Sandbox', help: 'CLI, Copilot app, and VS Code Agent Host only. Restrictions combine cumulatively across sources. Adding any sandbox key gates clients below VS Code 1.141.0, CLI 1.0.93, and Copilot app 1.1.26. Roll out client updates first. True enforces force-on settings; false prohibits capabilities; the opposite values leave user configuration unchanged.' },
     { id: 'telemetry', title: '6. Telemetry', help: 'CLI, VS Code, Copilot app, and JetBrains; not cloud agent. The highest-precedence managed source supplies the entire object, without merging. Capture can expose identity, code, prompts, tool results, and sensitive paths. Enable only what is approved. VS Code local harness supports identity and legacy captureContent; fine-grained content controls require Agent Host.' },
-    { id: 'remote', title: '7. Remote access and policy freshness', help: 'Remote control: CLI and VS Code, governing sessions hosted on this device only. Freshness: CLI, VS Code, and Copilot app. Requiring refresh can restrict or block use without a network connection at startup.' },
+    { id: 'remote', title: '7. Remote access and policy freshness', help: 'Remote control and freshness: CLI, VS Code, and Copilot app. Remote control governs sessions hosted on this device only. Requiring refresh can restrict or block use without a network connection at startup.' },
     { id: 'support', title: '8. Support contact', help: 'Informational organization help URL for Copilot CLI. It does not configure a support service or affect policy enforcement.' }
   ];
   var fields = [];
-  // Source: https://docs.github.com/en/copilot/reference/ai-models/supported-models and https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference (reviewed 2026-11-20).
+  // Source: https://docs.github.com/en/copilot/reference/ai-models/supported-models and https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference (reviewed 2026-12-07).
   var modelCatalog = [
     { provider: 'Automatic', models: [['auto', 'Auto (automatic model selection)'], ['fusion', 'Fusion (model routing; see fusionTier)']] },
     { provider: 'OpenAI', models: [['gpt-5.3-codex', 'GPT-5.3-Codex'],
@@ -22,7 +22,7 @@
       ['gpt-6.1-sol', 'GPT-6.1 Sol'], ['gpt-6.1-terra', 'GPT-6.1 Terra'],
       ['gpt-6.2-astra', 'GPT-6.2 Astra'], ['gpt-6.2-sol', 'GPT-6.2 Sol']] },
     { provider: 'Anthropic', models: [['claude-haiku-4.5', 'Claude Haiku 4.5'], ['claude-haiku-5.5', 'Claude Haiku 5.5'],
-      ['claude-opus-5.5', 'Claude Opus 5.5'], ['claude-sonnet-4.6', 'Claude Sonnet 4.6'],
+      ['claude-opus-5.5', 'Claude Opus 5.5'],
       ['claude-sonnet-5', 'Claude Sonnet 5'], ['claude-sonnet-5.5', 'Claude Sonnet 5.5']] },
     { provider: 'Google', models: [['gemini-3.8-flash', 'Gemini 3.8 Flash'], ['gemini-4-argon', 'Gemini 4 Argon'], ['gemini-4-hydrogen', 'Gemini 4 Hydrogen']] },
     { provider: 'Microsoft', models: [['mai-code-1.1-flash', 'MAI-Code-1.1-Flash']] },
@@ -38,15 +38,16 @@
   function bool(group, path, label, help, advanced) {
     field(group, path, label, 'boolean', help, '', null, advanced);
   }
-  var modelHelp = 'Choose auto or a model from GitHub\'s supported models list. The model must also be enabled by your AI model policies and supported by each client and plan.';
+  var modelHelp = 'Choose auto or a verified model identifier. The model must also be enabled by your AI model policies and supported by each client and plan. Models without verified IDs and retired individual annual-plan-only models are omitted. Cloud defaults apply only to sessions started from the website, CLI, or VS Code; JetBrains model support conflicts between official sources.';
   field('defaults', 'model', 'Default model', 'enum', modelHelp, '', modelIds, false, true);
   field('defaults', 'autoTier', 'Auto routing tier', 'enum', 'A plain tier locks user/repository overrides. An overridable tier provides a default.', '', ['efficiency', 'balance', 'intelligence', 'unmanaged'], false, true);
-  field('defaults', 'fusionTier', 'Fusion effort tier', 'enum', 'Default effort level when model is fusion, most to least restrictive. A plain tier locks it; an overridable tier provides a default. Requires CLI 1.0.104-3, VS Code 1.144.0, or Copilot app 1.1.33-4 or later.', '', ['standard', 'high', 'max', 'unmanaged'], false, true);
+  field('defaults', 'fusionTier', 'Fusion effort tier', 'enum', 'Default effort level when model is fusion, most to least restrictive. A plain tier locks it; an overridable tier provides a default. Requires CLI 1.0.104-3, VS Code 1.144.0, Copilot app 1.1.33-4, or JetBrains plugin 1.21.0 or later.', '', ['standard', 'high', 'max', 'unmanaged'], false, true);
   field('defaults', 'permissions.model', 'Legacy default model', 'enum', 'Compatibility fallback only, read when top-level model is absent. Prefer Default model above.', '', modelIds, true);
-  field('permissions', 'permissions.disableBypassPermissionsMode', 'Bypass permissions mode', 'enum', 'disable blocks YOLO / allow-all; unmanaged leaves this control unmanaged. This is a string, not a Boolean.', '', ['disable', 'unmanaged'], false, true);
+  field('permissions', 'permissions.disableBypassPermissionsMode', 'Bypass permissions mode', 'enum', 'disable blocks YOLO / allow-all and wins across all layers, including team overrides. unmanaged cannot relax an existing disable. This is a string, not a Boolean.', '', ['disable', 'unmanaged'], false, true);
   field('permissions', 'permissions.disableAssistedPermissionsMode', 'Disable assisted permissions', 'boolean', 'true stops users enabling assisted permissions. It does not disable bypass mode.', '', null, false);
   field('permissions', 'permissions.defaultMode', 'Default permission mode', 'enum', 'Default for new sessions. Not a lock: an explicit permitted choice wins and resumed sessions keep their saved mode. Unavailable or blocked modes fall back to manual.', '', ['manual', 'assisted', 'allow-all'], false);
   bool('permissions', 'features.computerUse', 'Computer use', 'False prevents users enabling computer use in CLI and the Copilot app. True leaves the choice to users.');
+  bool('permissions', 'features.browserUse', 'Browser use', 'False prevents users enabling browser use in CLI, VS Code, Copilot app, and JetBrains; local settings cannot override it. True or omitted leaves the choice to users. Public preview; not cloud sessions.');
   ['deny', 'ask', 'allow'].forEach(function (kind) {
     field('permissions', 'permissions.' + kind, kind.charAt(0).toUpperCase() + kind.slice(1) + ' operation rules', 'rules',
       'One rule per line. Shell(...) / Bash(...) / PowerShell(...), Read(...), Edit(...) / Write(...), or Domain(...). An included blank field emits an explicit empty array.',
@@ -56,6 +57,8 @@
     '[\n  { "source": "github", "repo": "OWNER/REPO" }\n]', null, false, true);
   field('plugins', 'enabledPlugins', 'Required or blocked plugins', 'plugins', 'JSON map of PLUGIN@MARKETPLACE to true (required) or false (blocked). Team settings can only add plugins to the enterprise baseline.',
     '{\n  "my-plugin@enterprise-plugins": true\n}', null, false);
+  field('plugins', 'strictPluginOnlyCustomization', 'Plugin-only customizations', 'customizations', 'JSON true restricts all categories; false adds no restriction; an array selects skills, agents, hooks, mcp, or extensions. VS Code Agent Host is explicitly supported; other clients are unspecified. Extensions means executable Copilot extensions/canvas providers, not VS Code Marketplace extensions. Eligible plugins need not be force-enabled. Restrictions combine after wrapped defaults resolve; other policies still apply.',
+    '["skills", "agents", "hooks", "mcp", "extensions"]', null, false, true);
   field('plugins', 'extraKnownMarketplaces', 'Additional marketplaces', 'extras', 'JSON map of names to {source: {...}, autoUpdate?: true/false}. Source supports github (repo, optional ref/path), git (url, optional ref/path), or directory (path). An explicit autoUpdate value is enforced; omission leaves existing behavior.',
     '{\n  "enterprise-plugins": {\n    "source": { "source": "github", "repo": "OWNER/REPO" },\n    "autoUpdate": true\n  }\n}', null, true, true);
   ['allowedMcpServers', 'deniedMcpServers'].forEach(function (path) {
@@ -84,7 +87,7 @@
   });
   ['allowedHosts', 'blockedHosts'].forEach(function (name) {
     field('sandbox', 'sandbox.userPolicy.network.' + name, 'Network ' + name, 'hosts',
-      'One hostname or IP per line; no URLs or ports. *.example.com excludes the root for allowedHosts. Blocked domains also block subdomains. Non-empty allowedHosts restricts access; [] does not mean block all. Windows enforcement relies on programs honoring proxy settings.', 'api.github.com\n*.example.com', null, true);
+      'Legacy generator control: CLI user/device-managed only, not server-managed JSON. Including this field blocks generation; leave it unchecked and configure host rules separately with local sandbox settings. One hostname or IP per line; no URLs or ports.', 'api.github.com\n*.example.com', null, true);
   });
   field('sandbox', 'sandbox.userPolicy.network.proxy.url', 'Upstream HTTP proxy', 'url', 'Proxy URL. Platform support varies; Windows programs must honor proxy settings.', 'http://proxy.example.com:8080', null, true);
   bool('telemetry', 'telemetry.enabled', 'Export telemetry', 'True enables export; false disables it.');
@@ -129,15 +132,17 @@
     'fusionTier': ['Cap or default the effort level Fusion uses, to control cost and latency.', 'It has no effect unless the model is fusion. A locked tier stops developers choosing more effort for hard problems.'],
     'permissions.disableAssistedPermissionsMode': ['Forces explicit approval where you do not want an LLM deciding which requests are safe.', 'Assisted mode reduces approval fatigue and is safer than allow-all; blocking it may push users toward bypass mode unless that is also disabled.'],
     'permissions.defaultMode': ['Start new sessions in a consistent mode, for example assisted or manual, without removing user choice.', 'It is only a default; it does not prevent users picking another permitted mode. Use the disable keys to enforce limits.'],
-    'permissions.disableBypassPermissionsMode': ['Stops developers enabling allow-all (YOLO) bypass mode; it does not disable assisted permissions, which can auto-approve requests judged safe. Use permissions.disableAssistedPermissionsMode to disable that separately.', 'Experienced users lose a fast workflow in disposable environments. Consider allowing team overrides for platform teams.'],
+    'permissions.disableBypassPermissionsMode': ['Stops developers enabling allow-all (YOLO) bypass mode; it does not disable assisted permissions, which can auto-approve requests judged safe. Use permissions.disableAssistedPermissionsMode to disable that separately.', 'Experienced users lose a fast workflow in disposable environments. Any applicable disable wins; team overrides cannot relax it.'],
     'features.computerUse': ['False keeps agents from controlling desktop applications, a high-risk capability for unintended actions or data exposure.', 'Leaving the choice to users enables UI automation and testing workflows that cannot be scripted.'],
+    'features.browserUse': ['False prevents browser automation from acting through users\' signed-in browser sessions.', 'Browser automation enables useful testing and research. Leave user choice where its access and approval model fits your risk assessment.'],
     'permissions.deny': ['Hard-block operations no agent should ever perform, such as reading SSH keys or editing system files.', 'Users cannot override deny rules. Overly broad patterns break legitimate work.'],
     'permissions.ask': ['Require human approval for sensitive but legitimate operations, such as git push or deployments.', 'Every prompt interrupts the agent. Too many prompts cause approval fatigue and rubber-stamping.'],
     'permissions.allow': ['Pre-approve routine, safe operations such as tests and linting to reduce prompts.', 'Allowed operations run without review. Once any rule exists, unmatched operations require approval, so an incomplete list can add prompts.'],
     'strictKnownMarketplaces': ['Restrict plugin installs to vetted sources, reducing supply-chain risk.', 'Every new source needs a policy change, and an empty list blocks all marketplace installs.'],
     'enabledPlugins': ['Ship required internal plugins to everyone, or block specific plugins.', 'Required plugins load in every session. Blocking individual plugins is weaker than a marketplace allowlist.'],
+    'strictPluginOnlyCustomization': ['Restrict selected customization categories to eligible plugins and managed settings, reducing unmanaged executable configuration.', 'Standalone user/project customizations stop working for restricted categories. Only VS Code Agent Host support is explicit; pair with marketplace restrictions when source approval matters.'],
     'extraKnownMarketplaces': ['Make your internal marketplace available everywhere without manual setup.', 'Unnecessary if you do not run a marketplace or users add marketplaces themselves.'],
-    'allowedMcpServers': ['Only approved MCP servers can run, limiting data access and tool sprawl.', 'Every new server needs a policy change, an empty list blocks all non-built-in servers, and cloud agent does not enforce it.'],
+    'allowedMcpServers': ['Only approved MCP servers can run, limiting data access and tool sprawl.', 'Every new server needs a policy change, an empty list blocks all non-built-in servers, and cloud GitHub Actions does not enforce it.'],
     'deniedMcpServers': ['Block specific risky servers while leaving others available.', 'Deny lists are reactive and servers can be renamed or re-hosted. Prefer an allowlist for strict environments.'],
     'sandbox.enabled': ['Run agent commands in an operating-system sandbox, limiting damage from mistakes or prompt injection.', 'Raises minimum client versions and can break tools that need broad filesystem or network access.'],
     'sandbox.failIfUnavailable': ['Guarantees agents never run unsandboxed: execution stops if the sandbox cannot be enforced.', 'Users on unsupported hosts or older clients are blocked entirely.'],
@@ -155,8 +160,8 @@
     'sandbox.userPolicy.filesystem.readwritePaths': ['Limit which directories agents may write beyond the defaults.', 'Matching is by exact path string, so missing paths break builds.'],
     'sandbox.userPolicy.filesystem.readonlyPaths': ['Let agents read reference material without being able to change it.', 'Unnecessary if the defaults already cover what agents need.'],
     'sandbox.userPolicy.filesystem.deniedPaths': ['Explicitly hide sensitive directories such as credentials or customer data.', 'Denials are absolute; users cannot grant access back.'],
-    'sandbox.userPolicy.network.allowedHosts': ['Allow only approved hosts, such as package registries and GitHub.', 'You must maintain a complete list; missed hosts break installs. An empty list does not block everything.'],
-    'sandbox.userPolicy.network.blockedHosts': ['Block specific risky domains and their subdomains.', 'Easy to evade through alternate domains. Allowed hosts are stronger.'],
+    'sandbox.userPolicy.network.allowedHosts': ['Use separate CLI user/device configuration to allow approved hosts such as package registries and GitHub.', 'Not a server-managed JSON field. This legacy control blocks generation when included; configure it separately instead.'],
+    'sandbox.userPolicy.network.blockedHosts': ['Use separate CLI user/device configuration to block specific domains and their subdomains.', 'Not a server-managed JSON field. This legacy control blocks generation when included; configure it separately instead.'],
     'sandbox.userPolicy.network.proxy.url': ['Route sandboxed traffic through your inspection proxy for logging and filtering.', 'Programs that ignore proxy settings bypass it, especially on Windows.'],
     'telemetry.enabled': ['Export OpenTelemetry for audit, adoption, and cost visibility in your own observability stack.', 'You must run and secure a collector, and the data can be personal and need privacy review.'],
     'telemetry.endpoint': ['Points export at your approved collector.', 'Only needed when telemetry export is enabled.'],
@@ -260,7 +265,12 @@
     }
     var value;
     try { value = JSON.parse(raw); } catch (error) { throw new Error('Enter valid JSON: ' + error.message); }
-    if (def.type === 'marketplaces' || def.type === 'mcp') {
+    if (def.type === 'customizations') {
+      var categories = ['skills', 'agents', 'hooks', 'mcp', 'extensions'];
+      assert(typeof value === 'boolean' || Array.isArray(value) && value.every(function (category) {
+        return categories.indexOf(category) !== -1;
+      }), 'Use true, false, or an array containing only skills, agents, hooks, mcp, and extensions.');
+    } else if (def.type === 'marketplaces' || def.type === 'mcp') {
       assert(Array.isArray(value), 'Use a JSON array; [] is an explicit empty list.');
       value.forEach(function (entry) {
         if (def.type === 'marketplaces') { source(entry, true); return; }
@@ -321,6 +331,7 @@
       var entry = entries[def.path];
       if (!entry || !entry.include) { return; }
       try {
+        assert(def.type !== 'hosts', 'CLI host rules require separate user/device configuration, not server-managed JSON. Uncheck Include and use the local sandbox network guide.');
         var value = parse(def, entry.raw);
         setPath(plain, def.path, value);
         setPath(settings, def.path, def.overridable && entry.override ? { overridable: value } : value);

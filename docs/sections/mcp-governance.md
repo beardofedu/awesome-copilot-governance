@@ -3,7 +3,7 @@ layout: default
 title: "MCP Server Governance (Deep Dive)"
 nav_order: 4
 permalink: /sections/mcp-governance/
-last_reviewed: 2026-12-03
+last_reviewed: 2026-12-07
 ---
 
 # MCP Server Governance (Deep Dive)
@@ -43,6 +43,7 @@ last_reviewed: 2026-12-03
 If multiple `managed-settings.json` sources apply, all settings apply cumulatively (deny from anywhere blocks; allow must match at every layer that defines one).
 
 **Scope and conflicts** ([allowlist guide](https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-mcp-usage/configure-enterprise-allowlist)):
+- **Cloud environment matters:** both allowlists and denylists apply in cloud sandboxes, **not** cloud GitHub Actions environments. The initiating client's local support does not determine cloud enforcement ([managed settings support table](https://docs.github.com/en/copilot/reference/enterprise-administrators/enterprise-managed-settings)).
 - `allowedMcpServers` and `deniedMcpServers` cover MCP servers in user and repository settings, but **not** servers defined in repository custom agent profiles. To prevent those from starting, make sure the domains they need aren't allowed by the organization or repository custom firewall.
 - If you're moving from a custom registry, set **Restrict MCP access to registry servers** to *Allow all* (and optionally clear the registry URL) to avoid conflicts with the allowlist.
 - Malformed JSON is treated as an empty allowlist. If a client can't retrieve or discover a policy layer, it keeps the previously enforced policy, so the effective policy can get stricter but not looser.
@@ -91,7 +92,7 @@ If your enterprise already uses a plugin marketplace, approved MCP server config
 |---|---|---|
 | Status | GA | Public preview |
 | Matching | URL / stdio command / name — secure | Name/ID only — bypassable |
-| Cloud agent support | Yes | No |
+| Cloud agent support | Cloud sandbox only; not GitHub Actions | No |
 
 ### GitHub-verified connectors (public preview)
 
