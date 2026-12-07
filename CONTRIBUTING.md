@@ -90,6 +90,14 @@ gh aw compile
 
 Never edit `*.lock.yml` files by hand.
 
+The Knowledge Base update and issue-artifact workflows are pinned to the same
+commit of their private shared repository. When updating the pins, verify that
+the commit belongs to the upstream repository and contains both workflows.
+The pins do not automatically follow upstream changes. CI runs offline zizmor
+checks on these two callers because its token cannot read the private upstream;
+their commit origin and freshness therefore require manual verification. Other
+workflows retain online zizmor checks.
+
 ## Pull requests
 
 1. Fork the repository and create a branch from `main`.

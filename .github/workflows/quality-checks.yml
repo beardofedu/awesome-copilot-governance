@@ -97,10 +97,25 @@ jobs:
       - name: Lint GitHub Actions workflows
         run: find .github/workflows -maxdepth 1 -name '*.yml' ! -name '*.lock.yml' -print0 | xargs -0 actionlint -ignore 'unknown permission scope "copilot-requests"'
 
+      - name: Select workflows for zizmor
+        id: zizmor_inputs
+        run: bash .github/scripts/select-zizmor-workflows.sh >> "$GITHUB_OUTPUT"
+
       - name: Run zizmor security analysis
         uses: zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1 # v0.9.2
         with:
-          inputs: .github/workflows
+          inputs: ${{ steps.zizmor_inputs.outputs.online }}
+          advanced-security: false
+          annotations: true
+          min-severity: high
+          version: 1.31.1
+
+      # The CI token cannot query the private repository used by these callers.
+      - name: Run zizmor on private Knowledge Base callers
+        uses: zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1 # v0.9.2
+        with:
+          inputs: ${{ steps.zizmor_inputs.outputs.private }}
+          online-audits: false
           advanced-security: false
           annotations: true
           min-severity: high
