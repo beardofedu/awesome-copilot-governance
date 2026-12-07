@@ -140,10 +140,12 @@ async function main() {
     await page.locator(id('allowedMcpServers') + '-include').uncheck();
     assert.ok(!Object.hasOwn(await output(), 'allowedMcpServers'));
 
-    // Exercise all advanced controls and full-shape serialization in the real DOM.
+    // Exercise supported advanced controls and full-shape serialization in the real DOM.
     await goTo('review');
     await page.locator('#settings-reset').click();
+    const hostPaths = ['sandbox.userPolicy.network.allowedHosts', 'sandbox.userPolicy.network.blockedHosts'];
     for (const field of fields) {
+      if (hostPaths.includes(field.path)) continue;
       const value = field.path === 'remoteControl.mode' ? 'requireSSO' :
         field.type === 'boolean' ? 'false' : field.type === 'enum' ? field.options[0] : field.example;
       await configure(field.path, value);
@@ -153,6 +155,18 @@ async function main() {
     assert.equal(complete.telemetry.headersProvider.refreshIntervalMs, 1740000);
     assert.equal(complete.sandbox.learningMode, 'deny');
     assert.ok(complete.extraKnownMarketplaces['enterprise-plugins'].source);
+    for (const path of hostPaths) {
+      await configure(path, 'api.github.com');
+      assert.equal(await page.locator(id(path)).getAttribute('aria-invalid'), 'true');
+      assert.match(await page.locator('#settings-issues').textContent(), /CLI host rules require separate user\/device configuration/);
+      assert.equal(await page.locator('#settings-output').inputValue(), '');
+      assert.ok(await page.locator('#settings-copy').isDisabled());
+      assert.ok(await page.locator('#settings-download').isDisabled());
+      await page.locator(id(path) + '-include').uncheck();
+      assert.deepEqual(await output(), complete);
+      assert.ok(!(await page.locator('#settings-copy').isDisabled()));
+      assert.ok(!(await page.locator('#settings-download').isDisabled()));
+    }
     for (const theme of themes) {
       await page.locator('#theme-select').selectOption(theme);
       await goTo('review');
