@@ -9,6 +9,10 @@ permalink: /changelog/
 
 Guide updates, including those from the [Copilot Governance Watch](https://github.com/{{ site.github.repository_nwo | default: 'beardofedu/awesome-copilot-governance' }}/blob/main/.github/workflows/copilot-governance-watch.md) workflow, are recorded here, newest first. Product updates link to their official sources and the training pages that were updated.
 
+## 2026-12-08
+
+- **Added** — `sandbox.userPolicy.network.extraCaCertificates` (managed CA PEM paths for Copilot CLI): source rules, failure behavior, repository and overridable restrictions. The generator does not yet expose this field ([managed settings reference](https://docs.github.com/en/copilot/reference/enterprise-administrators/enterprise-managed-settings#sandbox)) — Updated: [Managed Settings]({{ '/sections/managed-settings/' | relative_url }})
+
 ## 2026-12-07
 
 - **Corrected** — Split cloud sandbox from cloud GitHub Actions managed-settings support; corrected VS Code Agent Host granular permissions and Copilot app remote control. Kept conflicting JetBrains default-model claims explicit rather than asserting enforcement ([managed settings reference](https://docs.github.com/en/copilot/reference/enterprise-administrators/enterprise-managed-settings), [JetBrains announcement](https://github.blog/changelog/2026-10-10-new-controls-and-chat-improvements-in-copilot-for-jetbrains/)) — Updated: [Managed Settings]({{ '/sections/managed-settings/' | relative_url }}), [Cloud Agent Governance]({{ '/sections/cloud-agent/' | relative_url }}), [MCP Governance]({{ '/sections/mcp-governance/' | relative_url }}), [Managed Settings Generator]({{ '/sections/managed-settings-generator/' | relative_url }}), [Known Gaps]({{ '/sections/known-gaps/' | relative_url }})
