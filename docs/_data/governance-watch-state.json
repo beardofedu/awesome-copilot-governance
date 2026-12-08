@@ -2,7 +2,7 @@
   "sources": {
     "blog": {
       "reviewed_through": "2026-12-08",
-      "note": "Reviewed the complete inclusive 2026-11-24 through 2026-12-08 window: Blog and changelog indexes screened through entries older than the start date; no Dec 5-8 entries found in the first changelog chunk. Governance-relevant posts read in full, including the December 4 VS Code release. Existing guide covers most announcements."
+      "note": "Reviewed the complete inclusive 2026-11-24 through 2026-12-08 window: Blog and changelog indexes screened through entries older than the start date; no Dec 5-8 entries found in the first changelog chunk. Governance-relevant posts read in full, including the December 4 VS Code release and the December 2 to 4 items. Added VS Code sandbox grants and retry, and Memory retention and export/deletion. Confirmed existing coverage for Dec 2 to 4 usage, connector, and Opus deprecation items."
     },
     "docs": {
       "reviewed_through": "2026-12-08",
