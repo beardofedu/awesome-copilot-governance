@@ -157,9 +157,10 @@ On every review, check the official event sources in `docs/_data/copilot-events.
    - A long window is expected after an outage. Work through it oldest first, and skip items the site or an open `[governance]` PR already covers.
 3. Read the cache-memory notes (if any) for sources you already evaluated and rejected, so you do not re-propose the same change.
    - If a prior note says the run was **blocked** because `web_fetch` or network access was unavailable, ignore that conclusion. Tool availability changes between runs — always attempt Step 2 yourself before deciding anything is blocked.
-4. List every open `[governance]` pull request (title, body, and changed files via the GitHub tools) before proposing edits. Record potential overlaps, but do not decide that the run is a **noop** here: complete Step 2's source review and Step 3's change classification first.
+4. List every open `[governance]` pull request via the GitHub tools. Record potential overlaps, but do not decide that the run is a **noop** here: complete Step 2's source review and Step 3's change classification first. Inspect PR titles, bodies, and changed files when needed to verify overlap with an actionable change.
    - Use an upstream announcement or source link only to identify candidate overlaps, not to establish coverage. Verify that the PR's changed files and description address the same specific fact, setting, or event occurrence as the candidate change. A shared source URL alone is not enough; for example, separate city/date occurrences in the calendar remain distinct changes.
    - Do not propose or retain an edit that an open `[governance]` PR already addresses at that same level of detail, even if the PR looks incomplete. Mention it in the PR body under Review notes instead.
+   - If the PR list or details are unavailable or filtered by an integrity policy, do not bypass the restriction or treat missing details as evidence of no overlap. Continue the source review and classification. If the completed review independently finds no actionable changes, emit **noop**; otherwise, if overlap cannot be verified for any actionable change, call `report_incomplete` with the affected PR numbers or listing error and do not publish a PR.
    - Re-fetch sources on hourly runs; a date-only cache note does not mean today's sources are unchanged.
 
 ## Step 2 — Review the sources
@@ -294,7 +295,7 @@ git branch --show-current
 
 If the Step 5 branch was already created successfully before the bounded denial recovery, skip the `git checkout -b` command and continue with `git add -- docs/`. Use the fixed commit message above: the SDK permission matcher rejects shell metacharacters such as `&`, `<`, and `>` even inside quoted Git arguments. Put descriptive change details in the PR title and body instead. Pass the branch name returned by `git branch --show-current` as the `branch` parameter to `create_pull_request`; never use `main` or the base branch. Do not push or change remotes; the safe-output tool handles publication.
 
-Immediately before calling `create_pull_request`, re-list open `[governance]` pull requests once more. If one now covers any change in your diff, drop that exact change; if nothing remains, emit **noop** instead.
+Immediately before calling `create_pull_request`, re-list open `[governance]` pull requests once more and verify overlap for every remaining change. If the listing or details needed for verification are unavailable or filtered, call `report_incomplete` and do not publish; do not treat missing details as no overlap or bypass an integrity restriction. If one now covers any change in your diff, drop that exact change; if nothing remains, emit **noop** instead.
 
 If changes remain after dropping newly covered edits, commit the cleanup before calling `create_pull_request`; removing edits only from the working tree is not sufficient because the safe-output tool publishes the committed branch. Stage and commit the updated `docs/` tree with these permitted commands, each in a separate `bash` tool call:
 

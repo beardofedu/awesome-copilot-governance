@@ -250,10 +250,31 @@ class GovernanceWatchPromptTests(unittest.TestCase):
         ):
             with self.subTest(instruction=instruction):
                 self.assertIn(instruction, step1)
-        self.assertNotIn("emit **noop**", step1)
         step4 = PROMPT.split("## Step 4", 1)[1].split("## Completion signal", 1)[0]
         self.assertIn("After completing the Step 2 source review and Step 3 classification", step4)
         self.assertIn("preserve `report_incomplete`", step4)
+
+    def test_unavailable_pr_overlap_is_deferred_and_fails_closed(self):
+        step1 = PROMPT.split("## Step 1", 1)[1].split("## Step 2", 1)[0]
+        for instruction in (
+            "unavailable or filtered by an integrity policy",
+            "do not bypass the restriction or treat missing details as evidence of no overlap",
+            "Continue the source review and classification",
+            "completed review independently finds no actionable changes",
+            "if overlap cannot be verified for any actionable change",
+            "call `report_incomplete`",
+            "do not publish a PR",
+        ):
+            with self.subTest(instruction=instruction):
+                self.assertIn(instruction, step1)
+        for instruction in (
+            "re-list open `[governance]` pull requests once more",
+            "verify overlap for every remaining change",
+            "call `report_incomplete` and do not publish",
+            "do not treat missing details as no overlap or bypass an integrity restriction",
+        ):
+            with self.subTest(instruction=instruction):
+                self.assertIn(instruction, PR_INSTRUCTIONS)
 
     def test_completed_review_has_an_explicit_safe_output(self):
         for instruction in (
