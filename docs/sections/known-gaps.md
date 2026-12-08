@@ -3,12 +3,12 @@ layout: default
 title: "Known Gaps to Verify"
 nav_order: 14
 permalink: /sections/known-gaps/
-last_reviewed: 2026-12-07
+last_reviewed: 2026-12-08
 ---
 
 # Known Gaps to Verify
 
-Reviewed against official GitHub documentation on **December 7, 2026**.
+Reviewed against official GitHub documentation on **December 8, 2026**.
 
 ## Verified answers
 
@@ -70,6 +70,14 @@ Generally available since December 3, 2026 (preview users need no setup changes)
 ### Copilot Memory policy on GitHub Mobile
 
 The [Memory guide](https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory) lists GitHub Mobile as a supported surface, but the [policy surfaces reference](https://docs.github.com/en/copilot/reference/supported-surfaces-for-policies) does not list mobile separately. Confirm whether the account/app policy coverage described there also governs Memory use in GitHub Mobile.
+
+### Copilot Memory user-preference rule for users licensed by multiple organizations
+
+> **Official sources**
+> - [About GitHub Copilot Memory: what determines whether Memory is used](https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory)
+> - [Managing Copilot Memory for an enterprise, organization, or repository](https://docs.github.com/en/copilot/how-tos/use-copilot-agents/copilot-memory/manage-as-administrator)
+
+The two official pages disagree for a user who holds Copilot licenses from more than one organization. The concept guide says user-level preferences are allowed if **any** of those organizations enables them, unless an enterprise policy blocks them. The administrator guide says the **most restrictive** user-memory policy applies, so preferences are not used unless **all** of those organizations allow them. Neither page reconciles the difference. Until GitHub clarifies, do not promise either outcome; to guarantee preferences are off for such users, disable them at every licensing organization or at the enterprise. Both pages agree that repository-level facts have separate controls, and that a user with multiple licenses must select a default billing entity before new memories can be stored.
 
 ### Complete managed-settings validation error catalog
 
