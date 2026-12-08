@@ -11,7 +11,8 @@ test('all documented top-level settings and nested controls are represented', ()
   assert.deepEqual([...new Set(fields.map(field => field.path.split('.')[0]))].sort(), [
     'allowedMcpServers', 'autoTier', 'communication', 'deniedMcpServers', 'enabledPlugins',
     'extraKnownMarketplaces', 'features', 'forceRemoteSettingsRefresh', 'fusionTier',
-    'model', 'permissions', 'remoteControl', 'sandbox', 'strictKnownMarketplaces', 'telemetry'
+    'model', 'permissions', 'remoteControl', 'sandbox', 'strictKnownMarketplaces',
+    'strictPluginOnlyCustomization', 'telemetry'
   ].sort());
   for (const path of [
     'permissions.model', 'permissions.defaultMode', 'permissions.disableAssistedPermissionsMode',

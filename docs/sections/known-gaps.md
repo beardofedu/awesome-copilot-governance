@@ -3,12 +3,12 @@ layout: default
 title: "Known Gaps to Verify"
 nav_order: 14
 permalink: /sections/known-gaps/
-last_reviewed: 2026-12-06
+last_reviewed: 2026-12-07
 ---
 
 # Known Gaps to Verify
 
-Reviewed against official GitHub documentation on **November 30, 2026**.
+Reviewed against official GitHub documentation on **December 7, 2026**.
 
 ## Verified answers
 
@@ -51,9 +51,13 @@ The Memory guide says repository facts are supported in code review, while user-
 > - [Control where GitHub Copilot customizations come from](https://github.blog/changelog/2026-11-16-control-where-github-copilot-customizations-come-from)
 > - [Enterprise managed settings reference: `strictPluginOnlyCustomization`](https://docs.github.com/en/copilot/reference/enterprise-administrators/enterprise-managed-settings#strictpluginonlycustomization)
 
-The reference now documents the value format: `true` restricts all five categories (`skills`, `agents`, `hooks`, `mcp`, `extensions`), `false` or omitted adds no restriction, and an array restricts only the listed categories. Wrapping the value in `{ "overridable": VALUE }` lets enterprise-team, organization, and organization-team settings replace the enterprise default; restrictions from overlapping sources combine. The reference's client-support table does not list this key, so confirm enforcement per client before relying on it.
+The reference documents the value format: `true` restricts all five categories (`skills`, `agents`, `hooks`, `mcp`, `extensions`), `false` or omitted adds no restriction, and an array restricts only the listed categories. Wrapping the value in `{ "overridable": VALUE }` lets enterprise-team, organization, and organization-team settings replace the enterprise default; restrictions from overlapping sources combine after those defaults resolve. **VS Code Agent Host support is explicitly confirmed in the narrative**, although the support table omits the key. Other clients remain unspecified; do not infer support or lack of support from that omission.
 
 ## Open questions
+
+### JetBrains managed default model
+
+The [October 10 JetBrains announcement](https://github.blog/changelog/2026-10-10-new-controls-and-chat-improvements-in-copilot-for-jetbrains/) says JetBrains supports enterprise-managed default models, but the current [managed settings support table](https://docs.github.com/en/copilot/reference/enterprise-administrators/enterprise-managed-settings) marks `model` unsupported for JetBrains. Confirm which versions and session types enforce the default before relying on it; neither source establishes how to reconcile the contradiction.
 
 ### Server-to-server authentication for Copilot SDK apps
 

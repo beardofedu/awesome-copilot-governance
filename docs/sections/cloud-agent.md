@@ -3,7 +3,7 @@ layout: default
 title: "Copilot Coding (Cloud) Agent Governance"
 nav_order: 6
 permalink: /sections/cloud-agent/
-last_reviewed: 2026-12-01
+last_reviewed: 2026-12-07
 ---
 
 # Copilot Coding (Cloud) Agent Governance
@@ -32,7 +32,16 @@ Enable cloud-agent workflows with appropriate access, review, network, and cost 
 - Agent changes always land as a PR; human review/merge is the default, but an automation with merge permission can merge it without a human.
 
 ### MCP + cloud agent
-Cloud agent supports `allowedMcpServers`/`deniedMcpServers`/`enabledPlugins`/`extraKnownMarketplaces` via [managed settings]({{ '/sections/managed-settings/' | relative_url }}), but is **excluded** from [MCP private-registry enforcement]({{ '/sections/mcp-governance/#mcp-registry-public-preview--not-the-recommended-method' | relative_url }}) and from `permissions.disableBypassPermissionsMode`, `sandbox`, `telemetry`, `remoteControl`.
+Choose controls for the **execution environment**, not the client that starts the session ([managed settings reference](https://docs.github.com/en/copilot/reference/enterprise-administrators/enterprise-managed-settings)):
+
+| Managed control | Cloud sandbox | Cloud GitHub Actions |
+|---|---|---|
+| `allowedMcpServers`, `deniedMcpServers` | Supported | Not supported |
+| Bypass-mode disable, granular `deny`/`ask`/`allow`, assisted-permissions disable | Supported | Not supported |
+| `enabledPlugins`, `extraKnownMarketplaces`, `strictKnownMarketplaces` | Not supported | Supported |
+| `sandbox`, `telemetry`, `remoteControl` | Not supported | Not supported |
+
+Cloud sandboxes are the default where users can select an environment; assigning issues and pull-request `@Copilot` mentions still use GitHub Actions. Neither environment supports [MCP private-registry enforcement](https://docs.github.com/en/copilot/reference/supported-surfaces-for-policies). Do not rely on MCP allow/deny lists for Actions-based work. See the [complete support matrix]({{ '/sections/managed-settings/#supported-keys' | relative_url }}).
 
 ### Copilot Automations: triggers, tools, and cost controls
 > **Official documentation**
