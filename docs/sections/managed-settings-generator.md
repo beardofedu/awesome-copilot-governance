@@ -4,7 +4,7 @@ title: "Managed settings generator"
 description: "Build enterprise managed-settings.json with a step-by-step setup wizard that explains each setting, plus copy-ready JSON."
 nav_order: 90
 permalink: /sections/managed-settings-generator/
-last_reviewed: 2026-12-07
+last_reviewed: 2026-12-08
 wide_content: true
 ---
 
@@ -13,6 +13,7 @@ wide_content: true
 <p>All generation happens in your browser. Inputs are not sent to a service or saved by this tool. Avoid real credentials; replace secret placeholders locally after downloading.</p>
 <p>Based on the <a href="https://docs.github.com/en/copilot/reference/enterprise-administrators/enterprise-managed-settings">official managed settings reference</a> reviewed December 7, 2026, including the <a href="https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference#dynamic-authentication-headers">CLI dynamic headers reference</a>, <a href="https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference">CLI model identifiers</a>, and the <a href="https://docs.github.com/en/copilot/reference/ai-models/supported-models">supported AI models list</a>. The model dropdown includes only verified identifiers, not every displayed model name, and omits retired models available only to individual annual-plan subscribers. Read the <a href="{{ '/sections/managed-settings/' | relative_url }}">managed settings guide</a> for precedence, client support, and policy semantics.</p>
 <p><strong>Server-compatible scope:</strong> browser use and plugin-only customization controls are included; the latter is explicitly documented for VS Code Agent Host, with other clients unspecified. Cloud sandbox and cloud GitHub Actions support differ by key. CLI network <code>allowedHosts</code> and <code>blockedHosts</code> are user/device-managed, not server-managed JSON fields; their legacy advanced controls now report an error rather than emitting an unsupported server policy. Leave them unchecked and use the <a href="https://docs.github.com/en/copilot/how-tos/cloud-and-local-sandboxes/configuring-local-sandbox-settings#configuring-network-settings">local sandbox network guide</a> for separate configuration (<a href="https://docs.github.com/en/copilot/reference/enterprise-administrators/enterprise-managed-settings">managed settings reference</a>).</p>
+<p><strong>Extra CA certificates:</strong> the sandbox step accepts absolute paths to public CA PEM files for the CLI local proxy. Install valid, administrator-protected files on every applicable device; use device-managed settings for OS-specific paths. The generator cannot verify files or certificate contents and blocks this setting when the entire sandbox is overridable (<a href="https://docs.github.com/en/copilot/reference/enterprise-administrators/enterprise-managed-settings#sandbox">managed settings reference</a>).</p>
 
 <noscript><p>This generator requires JavaScript. Use the linked reference and managed settings guide to create your file manually.</p></noscript>
 <p id="settings-loading">Loading the builder. If controls do not appear, enable JavaScript or reload the page.</p>

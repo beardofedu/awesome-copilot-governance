@@ -155,6 +155,16 @@ async function main() {
     assert.equal(complete.telemetry.headersProvider.refreshIntervalMs, 1740000);
     assert.equal(complete.sandbox.learningMode, 'deny');
     assert.ok(complete.extraKnownMarketplaces['enterprise-plugins'].source);
+    const caPath = 'sandbox.userPolicy.network.extraCaCertificates';
+    await configure(caPath, 'relative/corp.pem');
+    assert.equal(await page.locator(id(caPath)).getAttribute('aria-invalid'), 'true');
+    assert.ok(await page.locator('#settings-copy').isDisabled());
+    await configure(caPath, '/etc/ssl/corp-root-ca.pem');
+    await page.locator('#sandbox-overridable').check();
+    assert.match(await page.locator('#settings-issues').textContent(), /cannot be included in an overridable sandbox/);
+    assert.ok(await page.locator('#settings-download').isDisabled());
+    await page.locator('#sandbox-overridable').uncheck();
+    assert.deepEqual(await output(), complete);
     for (const path of hostPaths) {
       await configure(path, 'api.github.com');
       assert.equal(await page.locator(id(path)).getAttribute('aria-invalid'), 'true');

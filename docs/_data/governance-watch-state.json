@@ -2,11 +2,11 @@
   "sources": {
     "blog": {
       "reviewed_through": "2026-12-08",
-      "note": "Reviewed the 2026-11-24 through 2026-12-08 window: Blog and changelog feed screened; governance-relevant posts read in full, including the December 4 VS Code release and the December 2 to 4 items. Added VS Code sandbox grants and retry, and Memory retention and export/deletion. Confirmed existing coverage for Dec 2 to 4 usage, connector, and Opus deprecation items."
+      "note": "Reviewed the complete inclusive 2026-11-24 through 2026-12-08 window: Blog and changelog indexes screened through entries older than the start date; no Dec 5-8 entries found in the first changelog chunk. Governance-relevant posts read in full, including the December 4 VS Code release and the December 2 to 4 items. Added VS Code sandbox grants and retry, and Memory retention and export/deletion. Confirmed existing coverage for Dec 2 to 4 usage, connector, and Opus deprecation items."
     },
     "docs": {
       "reviewed_through": "2026-12-07",
-      "note": "Reviewed all required policy, managed-settings, supported-models, conflict, policy-surface, MCP management/allowlist, firewall, content-exclusion, network-allowlist, and agentic-audit references for the inclusive 2026-11-05 through 2026-12-07 window. Read exact SVG support markers rather than inferring empty rendered cells; rechecked applicable known gaps. Unverified model identifiers remain omitted and client-support contradictions remain explicit."
+      "note": "Reviewed the policy, managed-settings, supported-models, conflict, policy-surface, MCP allowlist, firewall, content-exclusion, and agentic-audit references for the inclusive 2026-11-24 through 2026-12-08 window. The network-allowlist reference was not re-read in this run, so the shared cutoff remains at the last complete review. The generator modelCatalog question is still open and is noted in the PR."
     }
   }
 }
