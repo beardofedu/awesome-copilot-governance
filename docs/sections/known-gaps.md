@@ -3,7 +3,7 @@ layout: default
 title: "Known Gaps to Verify"
 nav_order: 14
 permalink: /sections/known-gaps/
-last_reviewed: 2026-12-07
+last_reviewed: 2026-12-08
 ---
 
 # Known Gaps to Verify
@@ -70,6 +70,13 @@ Generally available since December 3, 2026 (preview users need no setup changes)
 ### Copilot Memory policy on GitHub Mobile
 
 The [Memory guide](https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory) lists GitHub Mobile as a supported surface, but the [policy surfaces reference](https://docs.github.com/en/copilot/reference/supported-surfaces-for-policies) does not list mobile separately. Confirm whether the account/app policy coverage described there also governs Memory use in GitHub Mobile.
+
+### VS Code sandbox grants and relayed password prompts
+
+> **Official source**
+> - [GitHub Copilot in VS Code, November 2026 releases](https://github.blog/changelog/2026-12-04-github-copilot-in-visual-studio-code-november-2026-releases/)
+
+The release describes approval-dropdown grants (session, workspace, or user) when sandbox bypass is enabled, and private routing of password prompts. It does not say whether `allowBypass: false` also removes these grants and the retry behavior, which relayed sessions can't carry a prompt response, or whether these grants apply outside VS Code. Do not assume managed settings control them until the behavior is confirmed.
 
 ### Complete managed-settings validation error catalog
 
