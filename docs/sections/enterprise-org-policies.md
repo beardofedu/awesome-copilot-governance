@@ -3,7 +3,7 @@ layout: default
 title: "Enterprise & Org Policies (AI controls)"
 nav_order: 2
 permalink: /sections/enterprise-org-policies/
-last_reviewed: 2026-12-06
+last_reviewed: 2026-12-08
 ---
 
 # Enterprise & Org Policies (AI controls)
@@ -54,6 +54,7 @@ Treat availability as one layer of governance, not the whole control: enabling a
 - MCP servers in Copilot (GA toggle — governs only Copilot's own surfaces, not third-party hosts like Cursor/Windsurf)
 - Restrict MCP access to registry servers (governs IDEs/CLI/Copilot app only — no effect on cloud agent or third-party agents)
 - Copilot Memory (governs cloud agent, third-party agents, CLI, and Spark; also applies to VS Code Local Agent Host sessions when the application's Memory setting is enabled, and to eligible Copilot app accounts. Other IDE and app contexts are not listed as supported by the [supported-surfaces table](https://docs.github.com/en/copilot/reference/supported-surfaces-for-policies); see [Known Gaps]({{ '/sections/known-gaps/' | relative_url }}))
+- Copilot Memory retention and user-preference exports (owner-managed): repository-level facts expire 90 days after Copilot creates or last upvotes them by default. Enterprise and organization owners can set 7–180 days for repository-level facts only; user-level preferences always use the 90-day default. When an organization and an enterprise both set a period, the shorter one applies. Changing the period doesn't re-date stored facts; each fact adopts the new period only when Copilot reinforces it. Owners can export user-level preferences as JSONL or delete them, for everyone or for individual users whose seats are billed to their enterprise or organization. Deletion is permanent ([admin docs](https://docs.github.com/en/copilot/how-tos/use-copilot-agents/copilot-memory/manage-as-administrator))
 - Copilot dreaming (public preview, opt-in; policy enablement) — administrators enable it through Copilot policies and enterprise administrators can delegate the choice to organization administrators. Repository dreams cover the repositories allowed by Copilot Memory's repository access settings, users must also enable personal dreaming, and dream runs consume AI credits. Dreaming can add, update, and remove memories; changes to checked-in skills and instructions are proposed in pull requests ([changelog](https://github.blog/changelog/2026-10-28-github-intelligence-puts-your-code-context-and-history-to-work), [admin docs](https://docs.github.com/copilot/how-tos/use-copilot-agents/copilot-memory/manage-as-administrator#enabling-copilot-dreaming))
 - Models (enable specific/custom models, may add cost)
 

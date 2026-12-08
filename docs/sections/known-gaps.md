@@ -79,6 +79,13 @@ The [Memory guide](https://docs.github.com/en/copilot/concepts/prompting-and-con
 
 The two official pages disagree for a user who holds Copilot licenses from more than one organization. The concept guide says user-level preferences are allowed if **any** of those organizations enables them, unless an enterprise policy blocks them. The administrator guide says the **most restrictive** user-memory policy applies, so preferences are not used unless **all** of those organizations allow them. Neither page reconciles the difference. Until GitHub clarifies, do not promise either outcome; to guarantee preferences are off for such users, disable them at every licensing organization or at the enterprise. Both pages agree that repository-level facts have separate controls, and that a user with multiple licenses must select a default billing entity before new memories can be stored.
 
+### VS Code sandbox grants and relayed password prompts
+
+> **Official source**
+> - [GitHub Copilot in VS Code, November 2026 releases](https://github.blog/changelog/2026-12-04-github-copilot-in-visual-studio-code-november-2026-releases/)
+
+The release describes approval-dropdown grants (session, workspace, or user) when sandbox bypass is enabled, and private routing of password prompts. It does not say whether `allowBypass: false` also removes these grants and the retry behavior, which relayed sessions can't carry a prompt response, or whether these grants apply outside VS Code. Do not assume managed settings control them until the behavior is confirmed.
+
 ### Complete managed-settings validation error catalog
 
 > **Official documentation**
