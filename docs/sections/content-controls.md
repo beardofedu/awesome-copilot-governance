@@ -3,7 +3,7 @@ layout: default
 title: "Content & Suggestion Controls"
 nav_order: 8
 permalink: /sections/content-controls/
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-08
 ---
 
 # Content & Suggestion Controls
