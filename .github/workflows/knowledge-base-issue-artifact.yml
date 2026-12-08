@@ -10,5 +10,6 @@ permissions:
 
 jobs:
   attach:
-    uses: github/agentic-knowledge-base/.github/workflows/attach-issue-artifact-on-open.yml@main # zizmor: ignore[unpinned-uses] - Private reusable workflow intentionally tracks main.
+    # Keep both Knowledge Base callers pinned to the same verified upstream commit.
+    uses: github/agentic-knowledge-base/.github/workflows/attach-issue-artifact-on-open.yml@24f2115a5bec8c69e9a08252a18f3200f8f3b8c6
     # Guided setup maps KB_ISSUE_ARTIFACT_WRITE_PAT here.

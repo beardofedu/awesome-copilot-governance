@@ -24,5 +24,6 @@ permissions:
 
 jobs:
   update-knowledge-base:
-    uses: github/agentic-knowledge-base/.github/workflows/knowledge-base-engine.lock.yml@main # zizmor: ignore[unpinned-uses] - Private reusable workflow intentionally tracks main.
+    # Keep both Knowledge Base callers pinned to the same verified upstream commit.
+    uses: github/agentic-knowledge-base/.github/workflows/knowledge-base-engine.lock.yml@24f2115a5bec8c69e9a08252a18f3200f8f3b8c6
     # Guided setup adds GH_TOKEN or GH_AW_GITHUB_TOKEN here when this repository needs them.
