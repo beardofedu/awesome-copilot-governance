@@ -55,6 +55,10 @@ The reference documents the value format: `true` restricts all five categories (
 
 ## Open questions
 
+### Copilot CLI's `allow-auto-only` bypass setting
+
+The [CLI command reference](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference#restricting-the-allow-all-options) documents `permissions.disableBypassPermissionsMode: "allow-auto-only"` to block full allow-all while permitting assisted permissions. The [enterprise managed settings reference](https://docs.github.com/en/copilot/reference/enterprise-administrators/enterprise-managed-settings#disablebypasspermissionsmode) does not document this value. Confirm server/team-file validation and support outside Copilot CLI before adding it to the shared managed settings generator; do not infer cross-client support from the CLI reference.
+
 ### JetBrains managed default model
 
 The [October 10 JetBrains announcement](https://github.blog/changelog/2026-10-10-new-controls-and-chat-improvements-in-copilot-for-jetbrains/) says JetBrains supports enterprise-managed default models, but the current [managed settings support table](https://docs.github.com/en/copilot/reference/enterprise-administrators/enterprise-managed-settings) marks `model` unsupported for JetBrains. Confirm which versions and session types enforce the default before relying on it; neither source establishes how to reconcile the contradiction.
