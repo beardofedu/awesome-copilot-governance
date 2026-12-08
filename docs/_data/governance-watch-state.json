@@ -2,11 +2,11 @@
   "sources": {
     "blog": {
       "reviewed_through": "2026-12-08",
-      "note": "Re-reviewed the complete inclusive 2026-11-24 through 2026-12-08 window, including Blog archives and changelog listings through older-than-window entries and full relevant candidate posts. Added the November 30 JetBrains disclosure that opening or importing a Maven project automatically sends dependency coordinates to the GitHub Advisory Database. Other reporting, billing, connectors, SDK GA, code-review, VS Code, and model announcements are already covered or nonactionable. Detailed source checklist: cache note for run 48120480521."
+      "note": "Re-reviewed the complete inclusive 2026-11-24 through 2026-12-08 window, including chronological Blog and changelog listings through older-than-window entries and full relevant candidate posts. Reporting, billing, connectors, SDK GA, code-review, VS Code, JetBrains, Fusion, and model announcements are already covered or nonactionable. Detailed source checklist: cache note for run 48178382265."
     },
     "docs": {
       "reviewed_through": "2026-12-08",
-      "note": "Re-reviewed all eleven required documentation sources for the inclusive 2026-11-24 through 2026-12-08 window, including the complete managed-settings support matrix and network allowlist, and checked applicable known gaps. Existing gaps remain unresolved, including the Memory licensing contradiction, JetBrains default-model contradiction, and CLI-only allow-auto-only schema/client uncertainty. No verified generator field or model-identifier change: Fable 5/5.1/5.2, Gemini 4 Carbon/Neon, and MAI Code 2/2 Flash identifiers remain unverified. Detailed source checklist: cache note for run 48120480521."
+      "note": "Re-reviewed all eleven required documentation sources for the inclusive 2026-11-24 through 2026-12-08 window, including the complete managed-settings support matrix and network allowlist, and checked applicable known gaps. Added text-watermarking limitations and clarified independent cloud-agent/code-review firewall configuration. Existing gaps remain unresolved, including the Memory licensing contradiction, JetBrains default-model contradiction, and CLI-only allow-auto-only schema/client uncertainty. No verified generator field or model-identifier change: Fable 5/5.1/5.2, Gemini 4 Carbon/Neon, and MAI Code 2/2 Flash identifiers remain unverified. Detailed source checklist: cache note for run 48178382265."
     }
   }
 }
