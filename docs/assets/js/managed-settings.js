@@ -89,6 +89,8 @@
     field('sandbox', 'sandbox.userPolicy.network.' + name, 'Network ' + name, 'hosts',
       'Legacy generator control: CLI user/device-managed only, not server-managed JSON. Including this field blocks generation; leave it unchecked and configure host rules separately with local sandbox settings. One hostname or IP per line; no URLs or ports.', 'api.github.com\n*.example.com', null, true);
   });
+  field('sandbox', 'sandbox.userPolicy.network.extraCaCertificates', 'Extra CA certificates (CLI)', 'paths',
+    'One absolute path per line to a public CA PEM file installed and readable on every applicable device. Files must contain only CA:TRUE certificates and no private keys; restrict writes to administrators. Do not use with the whole-sandbox team override.', '/etc/ssl/corp-root-ca.pem', null, true);
   field('sandbox', 'sandbox.userPolicy.network.proxy.url', 'Upstream HTTP proxy', 'url', 'Proxy URL. Platform support varies; Windows programs must honor proxy settings.', 'http://proxy.example.com:8080', null, true);
   bool('telemetry', 'telemetry.enabled', 'Export telemetry', 'True enables export; false disables it.');
   field('telemetry', 'telemetry.endpoint', 'Collector endpoint', 'url', 'Approved OTLP collector URL. Use HTTPS for credentials and dynamic headers.', 'https://otel-collector.example.com');
@@ -162,6 +164,7 @@
     'sandbox.userPolicy.filesystem.deniedPaths': ['Explicitly hide sensitive directories such as credentials or customer data.', 'Denials are absolute; users cannot grant access back.'],
     'sandbox.userPolicy.network.allowedHosts': ['Use separate CLI user/device configuration to allow approved hosts such as package registries and GitHub.', 'Not a server-managed JSON field. This legacy control blocks generation when included; configure it separately instead.'],
     'sandbox.userPolicy.network.blockedHosts': ['Use separate CLI user/device configuration to block specific domains and their subdomains.', 'Not a server-managed JSON field. This legacy control blocks generation when included; configure it separately instead.'],
+    'sandbox.userPolicy.network.extraCaCertificates': ['Trust an additional enterprise CA for sandboxed CLI traffic through the local proxy.', 'A trusted CA can vouch for any destination; missing or invalid files prevent affected launches.'],
     'sandbox.userPolicy.network.proxy.url': ['Route sandboxed traffic through your inspection proxy for logging and filtering.', 'Programs that ignore proxy settings bypass it, especially on Windows.'],
     'telemetry.enabled': ['Export OpenTelemetry for audit, adoption, and cost visibility in your own observability stack.', 'You must run and secure a collector, and the data can be personal and need privacy review.'],
     'telemetry.endpoint': ['Points export at your approved collector.', 'Only needed when telemetry export is enabled.'],
@@ -252,7 +255,11 @@
       var lines = raw.split(/\r?\n/).map(function (line) { return line.trim(); }).filter(Boolean);
       lines.forEach(function (line) {
         if (def.type === 'rules') { assert(/^(Shell|Bash|PowerShell|Read|Edit|Write|Domain)\([\s\S]+\)$/.test(line), 'Use a documented selector, for example Shell(git push *).'); }
-        if (def.type === 'paths') { assert(/^(\/|[a-zA-Z]:[\\/]|\\\\)/.test(line), 'Sandbox paths must be absolute.'); }
+        if (def.type === 'paths') {
+          var absolutePath = def.path === 'sandbox.userPolicy.network.extraCaCertificates' ?
+            /^(\/|[a-zA-Z]:[\\/]|\\\\[^\\/]+[\\/][^\\/]+)/ : /^(\/|[a-zA-Z]:[\\/]|\\\\)/;
+          assert(absolutePath.test(line), 'Sandbox paths must be absolute.');
+        }
         if (def.type === 'hosts') { assert(host(line), 'Enter hostnames or IP addresses, without URLs or ports.'); }
         if (def.type === 'orgs') { assert(/^[a-zA-Z0-9]+(?:-[a-zA-Z0-9]+)*$/.test(line) && line.length <= 39, 'Enter valid organization logins, not URLs.'); }
       });
@@ -363,7 +370,13 @@
     if (plain.sandbox) {
       warnings.push('Sandbox settings activate minimum client-version requirements. Pilot before enterprise deployment; unsupported clients are blocked.');
       if (plain.sandbox.failIfUnavailable && !plain.sandbox.enabled) { warnings.push('Fail closed does not enable sandboxing. Include sandbox.enabled: true for a mandatory sandbox.'); }
-      if (sandboxOverride) { settings.sandbox = { overridable: settings.sandbox }; }
+      if (sandboxOverride) {
+        if (entries['sandbox.userPolicy.network.extraCaCertificates'] && entries['sandbox.userPolicy.network.extraCaCertificates'].include) {
+          errors.push({ path: 'sandbox.userPolicy.network.extraCaCertificates', message: 'Extra CA certificates cannot be included in an overridable sandbox. Disable the whole-sandbox team override or omit this field.' });
+        } else {
+          settings.sandbox = { overridable: settings.sandbox };
+        }
+      }
     }
     if (Object.hasOwn(plain, 'allowedMcpServers') && !plain.allowedMcpServers.length) { warnings.push('Allowed MCP servers is empty: all non-built-in MCP servers will be blocked.'); }
     if (Object.hasOwn(plain, 'strictKnownMarketplaces') && !plain.strictKnownMarketplaces.length) { warnings.push('Allowed marketplaces is empty: all marketplace plugin installations will be blocked.'); }

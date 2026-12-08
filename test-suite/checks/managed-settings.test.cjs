@@ -17,7 +17,7 @@ test('all documented top-level settings and nested controls are represented', ()
   for (const path of [
     'permissions.model', 'permissions.defaultMode', 'permissions.disableAssistedPermissionsMode',
     'sandbox.learningMode', 'sandbox.auth.git', 'sandbox.auth.gh',
-    'sandbox.userPolicy.network.proxy.url', 'sandbox.userPolicy.seatbelt.keychainAccess',
+    'sandbox.userPolicy.network.proxy.url', 'sandbox.userPolicy.network.extraCaCertificates', 'sandbox.userPolicy.seatbelt.keychainAccess',
     'communication.support.url',
     'telemetry.headersProvider', ...['identity', 'prompts', 'responses', 'toolArguments',
       'toolOutput', 'policyDetail'].map(key => `telemetry.capture.${key}`)
@@ -201,6 +201,24 @@ test('permission selectors, paths, hosts, and organization logins are checked', 
     ['sandbox.userPolicy.network.allowedHosts', 'a:123'],
     ['remoteControl.githubDotComOrganizations', 'https://github.com/org']
   ]) assert.throws(() => parse(def(path), raw), `${path}: ${raw}`);
+});
+
+test('extra CA certificates accept absolute paths but cannot be wrapped in an overridable sandbox', () => {
+  const path = 'sandbox.userPolicy.network.extraCaCertificates';
+  const paths = '/etc/ssl/corp.pem\nC:\\certs\\corp.pem\n\\\\server\\share\\corp.pem';
+  assert.deepEqual(parse(def(path), paths), ['/etc/ssl/corp.pem', 'C:\\certs\\corp.pem', '\\\\server\\share\\corp.pem']);
+  assert.deepEqual(build({ [path]: entry(paths) }).settings.sandbox.userPolicy.network.extraCaCertificates,
+    ['/etc/ssl/corp.pem', 'C:\\certs\\corp.pem', '\\\\server\\share\\corp.pem']);
+  for (const invalid of ['certs/corp.pem', '~/corp.pem', 'C:corp.pem', '\\\\server']) {
+    assert.throws(() => parse(def(path), invalid), invalid);
+    assert.equal(build({ [path]: entry(invalid) }).errors[0].path, path);
+  }
+  for (const raw of [paths, '']) {
+    const result = build({ [path]: entry(raw), 'sandbox.enabled': entry('true') }, true);
+    assert.ok(result.errors.some(error => error.path === path && /overridable sandbox/.test(error.message)));
+  }
+  assert.deepEqual(build({ 'sandbox.enabled': entry('true') }, true).settings,
+    { sandbox: { overridable: { enabled: true } } });
 });
 
 test('remote SSO and static header dependencies produce actionable errors', () => {
