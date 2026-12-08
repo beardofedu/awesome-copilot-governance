@@ -3,7 +3,7 @@ layout: default
 title: "Visibility & Audit (governance, not prevention)"
 nav_order: 10
 permalink: /sections/audit-visibility/
-last_reviewed: 2026-12-06
+last_reviewed: 2026-12-08
 ---
 
 # Visibility & Audit (governance, not prevention)

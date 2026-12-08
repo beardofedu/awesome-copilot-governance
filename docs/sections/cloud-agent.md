@@ -3,7 +3,7 @@ layout: default
 title: "Copilot Coding (Cloud) Agent Governance"
 nav_order: 6
 permalink: /sections/cloud-agent/
-last_reviewed: 2026-12-07
+last_reviewed: 2026-12-08
 ---
 
 # Copilot Coding (Cloud) Agent Governance

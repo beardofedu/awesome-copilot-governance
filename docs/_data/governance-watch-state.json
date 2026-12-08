@@ -2,11 +2,11 @@
   "sources": {
     "blog": {
       "reviewed_through": "2026-12-08",
-      "note": "Reviewed the complete inclusive 2026-11-24 through 2026-12-08 window: Blog feed screened into November 19 and changelog into November 23, with relevant entries read in full. The December 7 Fusion post corroborates the paid-plan discount deadline. Other governance-relevant announcements, including December 2 to 4 reporting, connectors, SDK GA, code review, and VS Code releases, are already covered. Detailed source checklist: cache note for run 48095915423."
+      "note": "Re-reviewed the complete inclusive 2026-11-24 through 2026-12-08 window, including Blog archives and changelog listings through older-than-window entries and full relevant candidate posts. Added the November 30 JetBrains disclosure that opening or importing a Maven project automatically sends dependency coordinates to the GitHub Advisory Database. Other reporting, billing, connectors, SDK GA, code-review, VS Code, and model announcements are already covered or nonactionable. Detailed source checklist: cache note for run 48120480521."
     },
     "docs": {
       "reviewed_through": "2026-12-08",
-      "note": "Reviewed all eleven required documentation sources for the inclusive 2026-11-24 through 2026-12-08 window, including the network allowlist, and checked applicable known gaps. Directly verified the complete managed-settings support matrix. Added Fusion's discount deadline and discarded-draft limitation, and recorded uncertainty about the CLI-only allow-auto-only documentation. Existing gaps remain unresolved. Generator unchanged: exact official identifiers remain unverified for Fable 5/5.1/5.2, Gemini 4 Carbon/Neon, and MAI Code 2/2 Flash. Detailed source checklist: cache note for run 48095915423."
+      "note": "Re-reviewed all eleven required documentation sources for the inclusive 2026-11-24 through 2026-12-08 window, including the complete managed-settings support matrix and network allowlist, and checked applicable known gaps. Existing gaps remain unresolved, including the Memory licensing contradiction, JetBrains default-model contradiction, and CLI-only allow-auto-only schema/client uncertainty. No verified generator field or model-identifier change: Fable 5/5.1/5.2, Gemini 4 Carbon/Neon, and MAI Code 2/2 Flash identifiers remain unverified. Detailed source checklist: cache note for run 48120480521."
     }
   }
 }
