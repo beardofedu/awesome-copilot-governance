@@ -14,7 +14,7 @@ Enable cloud-agent workflows with appropriate access, review, network, and cost 
 > **Official documentation**
 > - [Customize the cloud agent firewall](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-the-firewall)
 
-- Configured via **"Internet access" tab** (org and repo level); covers both cloud agent and Copilot code review.
+- Configured via the **"Internet access" tab** (org and repo level), with separate **"Copilot in the cloud"** and **"Copilot code review"** sections. Firewall rules are configured independently for each feature; check both rather than assuming one configuration covers both ([firewall guide](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-the-firewall)).
 - Default: firewalled, with a recommended allowlist (OS package managers, container registries, language registries, CAs, Playwright download hosts) enabled.
 - Blocked requests show up as a **warning in the PR body/comment** (address + command).
 - **Limitations:** only covers processes launched via the agent's Bash tool, plus (in cloud sandboxes) the built-in Playwright MCP server and its browser processes. It **does not cover other MCP servers** (including repository-configured replacements for Playwright) **or setup-step processes**. It only operates inside the agent's environment (a GitHub Actions runner or a cloud sandbox) and is not a comprehensive security boundary, so don't treat it as a substitute for allowlisting MCP servers.
