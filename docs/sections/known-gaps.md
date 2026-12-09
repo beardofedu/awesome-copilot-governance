@@ -3,12 +3,12 @@ layout: default
 title: "Known Gaps to Verify"
 nav_order: 14
 permalink: /sections/known-gaps/
-last_reviewed: 2026-12-08
+last_reviewed: 2026-12-09
 ---
 
 # Known Gaps to Verify
 
-Reviewed against official GitHub documentation on **December 8, 2026**.
+Reviewed against official GitHub documentation on **December 9, 2026**.
 
 ## Verified answers
 
@@ -17,9 +17,9 @@ Reviewed against official GitHub documentation on **December 8, 2026**.
 > **Official sources**
 > - [Local sandboxing is generally available in Copilot](https://github.blog/changelog/2026-10-07-local-sandboxing-for-github-copilot-now-generally-available/)
 > - [Enterprise managed settings reference: `sandbox`](https://docs.github.com/en/copilot/reference/enterprise-administrators/enterprise-managed-settings#sandbox)
-> - [About cloud and local sandboxes](https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/about-cloud-and-local-sandboxes)
+> - [About local sandboxing](https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/about-cloud-and-local-sandboxes)
 
-GitHub announced that **local sandboxing** is generally available in Copilot CLI, the GitHub Copilot app, and VS Code Agent Host sessions. The managed settings reference lists `sandbox` as supported in the app. The public-preview notice in the sandbox overview applies to **cloud** sandboxes, not local sandboxing. Keep the distinction clear; managed settings support remains subject to the documented client requirements.
+GitHub announced that **local sandboxing** is generally available in Copilot CLI, the GitHub Copilot app, and VS Code Agent Host sessions. The managed settings reference lists `sandbox` as supported in the app. Availability does not imply VM/container isolation: the [current local sandbox overview](https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/about-cloud-and-local-sandboxes) describes lightweight OS containment and CLI built-in file tools outside OS enforcement. Managed settings support remains subject to the documented client requirements.
 
 ### Default policy for new features
 

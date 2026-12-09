@@ -9,6 +9,10 @@ permalink: /changelog/
 
 Guide updates, including those from the [Copilot Governance Watch](https://github.com/{{ site.github.repository_nwo | default: 'beardofedu/awesome-copilot-governance' }}/blob/main/.github/workflows/copilot-governance-watch.md) workflow, are recorded here, newest first. Product updates link to their official sources and the training pages that were updated.
 
+## 2026-12-09
+
+- **Added** — Local sandboxing is lightweight OS containment, not a separate VM/container; CLI built-in file tools run outside OS enforcement and check sandbox policy on a best-effort basis. Clarified the same boundary in generator help and removed stale cloud-preview wording ([source](https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/about-cloud-and-local-sandboxes)) — Updated: [CLI & App Sandboxing]({{ '/sections/cli-sandboxing/' | relative_url }}), [Managed Settings Generator]({{ '/sections/managed-settings-generator/' | relative_url }}), [Known Gaps]({{ '/sections/known-gaps/' | relative_url }})
+
 ## 2026-12-08
 
 - **Added** — Provider text watermarking is a limited provenance signal: detection varies by provider, not all output is watermarked, and substantial editing, paraphrasing, or translation can weaken or remove it ([source](https://docs.github.com/en/copilot/reference/ai-models/supported-models#text-watermarking)) — Updated: [Model & Data Governance]({{ '/sections/model-data-governance/' | relative_url }})
