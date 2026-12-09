@@ -11,6 +11,7 @@ Guide updates, including those from the [Copilot Governance Watch](https://githu
 
 ## 2026-12-09
 
+- **Added** — Clarified CLI session deletion: `/session delete` offers "Delete local only" or "Delete local and synced data", bulk local commands never remove synced copies, and synced sessions can be deleted later from the CLI Remote session picker or GitHub.com ([source](https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/session-data)) — Updated: [Audit & Visibility]({{ '/sections/audit-visibility/' | relative_url }})
 - **Added** — Local sandboxing is lightweight OS containment, not a separate VM/container; CLI built-in file tools run outside OS enforcement and check sandbox policy on a best-effort basis. Clarified the same boundary in generator help and removed stale cloud-preview wording ([source](https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/about-cloud-and-local-sandboxes)) — Updated: [CLI & App Sandboxing]({{ '/sections/cli-sandboxing/' | relative_url }}), [Managed Settings Generator]({{ '/sections/managed-settings-generator/' | relative_url }}), [Known Gaps]({{ '/sections/known-gaps/' | relative_url }})
 
 ## 2026-12-08
