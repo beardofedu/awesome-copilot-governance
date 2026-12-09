@@ -2,11 +2,11 @@
   "sources": {
     "blog": {
       "reviewed_through": "2026-12-09",
-      "note": "Reviewed the inclusive 2026-11-25 through 2026-12-09 window again, including chronological Blog and changelog listings through older-than-window entries and all thirteen relevant changelog candidates. Announcements are already covered or nonactionable. Fresh supplemental JetBrains, Xcode, SDK audit, and VS Code checks leave the existing gaps unresolved. Detailed source checklist: cache note for run 48215026822."
+      "note": "Freshly reviewed the inclusive 2026-11-25 through 2026-12-09 window, including Blog and changelog chronology through older-than-window entries, all thirteen relevant changelog candidates, and four substantive Blog articles. Announcements are already covered or nonactionable. Supplemental JetBrains, Air, Xcode, SDK audit, VS Code, and app checks leave existing gaps unresolved. Detailed source checklist: cache note for run 48326733673."
     },
     "docs": {
       "reviewed_through": "2026-12-09",
-      "note": "Re-reviewed all eleven required documentation sources for the inclusive 2026-11-25 through 2026-12-09 window, including exact managed-settings and policy-surface matrices, network allowlist, and applicable known gaps. Added Memory lifecycle-audit limitations and administrator preference-export freshness, access, concurrency, and rate limits from the current administrator guide. Existing Memory licensing and JetBrains default-model contradictions and CLI-only allow-auto-only schema uncertainty remain unresolved. No verified shared field, value, or model-identifier change; generator unchanged. Detailed source checklist: cache note for run 48215026822."
+      "note": "Freshly reviewed all eleven required documentation sources for the inclusive 2026-11-25 through 2026-12-09 window, including exact managed-settings and policy-surface matrices and applicable known gaps. Clarified malformed CA policy values ignored with warnings versus path/certificate errors stopping proxy-backed launches. Existing gaps remain unresolved. No verified shared field, enum, or model-identifier change; generator already emits validated string arrays. Event discovery confirmed two 2027 Frontier Transformation Summit windows; dynamic or inaccessible successor sources remain unverified. Detailed source checklist: cache note for run 48326733673."
     }
   }
 }
