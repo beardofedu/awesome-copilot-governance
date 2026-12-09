@@ -3,7 +3,7 @@ layout: default
 title: "`managed-settings.json` — Enterprise Governance Settings"
 nav_order: 3
 permalink: /sections/managed-settings/
-last_reviewed: 2026-12-08
+last_reviewed: 2026-12-09
 ---
 
 # `managed-settings.json` — Enterprise Governance Settings
@@ -107,7 +107,7 @@ Rules use `Shell(...)` (or compatibility alias `Bash(...)`) for commands, `Read(
 
 **Network delivery matters:** CLI `allowedHosts` and `blockedHosts` (including IPv4/IPv6 CIDRs) are **user- or device-managed settings, not server-managed JSON fields**. Configure them separately using the [local sandbox network guide](https://docs.github.com/en/copilot/how-tos/cloud-and-local-sandboxes/configuring-local-sandbox-settings#configuring-network-settings). `*.example.com` excludes the root domain in an allowlist; user and managed allowlists combine restrictively. On Windows host rules/proxies rely on programs honoring proxy settings, so they do not block direct connections as on macOS/Linux ([managed reference](https://docs.github.com/en/copilot/reference/enterprise-administrators/enterprise-managed-settings#sandbox)).
 
-**Extra CA certificates:** `sandbox.userPolicy.network.extraCaCertificates` is an array of absolute paths to additional public CA PEM files, used by Copilot CLI when the local proxy is active. Each file must be readable on every device where the policy applies and contain only CA:TRUE X.509 certificates (no private keys); a missing, relative, or invalid path stops affected sandboxed launches with an error that names the path. Server-managed, native MDM, and device-managed sources can all supply paths; they are added to personal CA paths, and users cannot remove administrator-set paths. Repository settings cannot set this key, and it must not be placed inside the `sandbox.overridable` wrapper. Restrict write access to managed CA files to administrators, because a trusted CA can vouch for any destination ([managed reference](https://docs.github.com/en/copilot/reference/enterprise-administrators/enterprise-managed-settings#sandbox)).
+**Extra CA certificates:** `sandbox.userPolicy.network.extraCaCertificates` is an array of absolute paths to additional public CA PEM files, used by Copilot CLI when the local proxy is active. Each file must be readable on every device where the policy applies and contain only CA:TRUE X.509 certificates (no private keys); a relative path, missing or unreadable file, private key, or non-CA certificate stops affected sandboxed launches that use the local proxy with an error naming the path. In contrast, a malformed managed value that is not an array of strings is **ignored with a warning**; do not assume malformed CA policy blocks launches ([managed reference](https://docs.github.com/en/copilot/reference/enterprise-administrators/enterprise-managed-settings#sandbox)). Server-managed, native MDM, and device-managed sources can all supply paths; they are added to personal CA paths, and users cannot remove administrator-set paths. Repository settings cannot set this key, and it must not be placed inside the `sandbox.overridable` wrapper. Restrict write access to managed CA files to administrators, because a trusted CA can vouch for any destination ([managed reference](https://docs.github.com/en/copilot/reference/enterprise-administrators/enterprise-managed-settings#sandbox)).
 
 ### `forceRemoteSettingsRefresh`
 > **Official documentation**
