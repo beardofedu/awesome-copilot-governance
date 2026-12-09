@@ -2,11 +2,11 @@
   "sources": {
     "blog": {
       "reviewed_through": "2026-12-09",
-      "note": "Reviewed the complete inclusive 2026-11-25 through 2026-12-09 window, including chronological Blog and changelog listings through older-than-window entries and full relevant candidate posts. The thirteen governance changelog candidates and relevant Blog articles are already covered or nonactionable. Existing JetBrains, Xcode, SDK audit, and VS Code sandbox-grant gaps remain unresolved. Detailed source checklist: cache note for run 48199487150."
+      "note": "Reviewed the inclusive 2026-11-25 through 2026-12-09 window again, including chronological Blog and changelog listings through older-than-window entries and all thirteen relevant changelog candidates. Announcements are already covered or nonactionable. Fresh supplemental JetBrains, Xcode, SDK audit, and VS Code checks leave the existing gaps unresolved. Detailed source checklist: cache note for run 48215026822."
     },
     "docs": {
       "reviewed_through": "2026-12-09",
-      "note": "Reviewed all eleven required documentation sources for the inclusive 2026-11-25 through 2026-12-09 window, including exact managed-settings and policy-surface matrices, the complete network allowlist, and applicable known gaps. Added local-sandbox isolation and CLI built-in-file-tool boundaries; synchronized generator help without changing output. Memory licensing and JetBrains default-model contradictions, CLI-only allow-auto-only schema uncertainty, and other listed gaps remain unresolved. No verified shared field, value, or model-identifier change; Fable 5/5.1/5.2, Gemini 4 Carbon/Neon, and MAI Code 2/2 Flash identifiers remain unverified. Detailed source checklist: cache note for run 48199487150."
+      "note": "Re-reviewed all eleven required documentation sources for the inclusive 2026-11-25 through 2026-12-09 window, including exact managed-settings and policy-surface matrices, network allowlist, and applicable known gaps. Added Memory lifecycle-audit limitations and administrator preference-export freshness, access, concurrency, and rate limits from the current administrator guide. Existing Memory licensing and JetBrains default-model contradictions and CLI-only allow-auto-only schema uncertainty remain unresolved. No verified shared field, value, or model-identifier change; generator unchanged. Detailed source checklist: cache note for run 48215026822."
     }
   }
 }
