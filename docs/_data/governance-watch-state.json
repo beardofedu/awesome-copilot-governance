@@ -1,12 +1,12 @@
 {
   "sources": {
     "blog": {
-      "reviewed_through": "2026-12-09",
-      "note": "Freshly reviewed the inclusive 2026-11-25 through 2026-12-09 window, including Blog and changelog chronology through older-than-window entries, all thirteen relevant changelog candidates, and four substantive Blog articles. Announcements are already covered or nonactionable. Supplemental JetBrains, Air, Xcode, SDK audit, VS Code, and app checks leave existing gaps unresolved. Detailed source checklist: cache note for run 48326733673."
+      "reviewed_through": "2026-12-10",
+      "note": "Freshly reviewed the inclusive 2026-11-26 through 2026-12-10 window, including Blog and changelog chronology through older-than-window entries and the relevant announcement bodies. Announcements are already covered or nonactionable; the Visual Studio entry has inconsistent year/date text and establishes no new governance control. Supplemental JetBrains, Air, Xcode, SDK, VS Code, and app checks leave existing gaps unresolved. Detailed source checklist: cache note for run 48474102768."
     },
     "docs": {
-      "reviewed_through": "2026-12-09",
-      "note": "Freshly reviewed all eleven required documentation sources for the inclusive 2026-11-25 through 2026-12-09 window, including exact managed-settings and policy-surface matrices and applicable known gaps. Clarified malformed CA policy values ignored with warnings versus path/certificate errors stopping proxy-backed launches. Existing gaps remain unresolved. No verified shared field, enum, or model-identifier change; generator already emits validated string arrays. Event discovery confirmed two 2027 Frontier Transformation Summit windows; dynamic or inaccessible successor sources remain unverified. Detailed source checklist: cache note for run 48326733673."
+      "reviewed_through": "2026-12-10",
+      "note": "Freshly reviewed all eleven required documentation sources for the inclusive 2026-11-26 through 2026-12-10 window, including exact managed-settings and policy-surface matrices and applicable known gaps. Corrected semantic indexing's all-licensing-organizations explicit Enabled requirement and the Linux CLI/app local-network limitation for spawned versus in-process operations; aligned generator help without changing JSON behavior. Existing gaps remain unresolved; no verified shared field, enum, or model-identifier change. Event discovery pages were checked, but inaccessible Ignite evidence and ambiguous dynamic or redirected series pages remain unverified; calendar unchanged. Detailed source checklist: cache note for run 48474102768."
     }
   }
 }

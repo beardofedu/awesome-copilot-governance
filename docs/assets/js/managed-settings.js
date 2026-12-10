@@ -77,7 +77,8 @@
     ['auth.gh', 'Inject GitHub CLI credentials', 'False blocks automatic GitHub token injection for gh operations.'],
     ['allowDevToolAccess', 'Automatic development-tool access', 'False blocks automatic access to tool configs, caches, registries, and toolchains. May break authenticated restores and builds.'],
     ['userPolicy.network.allowOutbound', 'Outbound network access', 'False blocks outbound network access.'],
-    ['userPolicy.network.allowLocalNetwork', 'Local network access', 'False restricts local network access. On Windows, combining false with host rules or proxy settings prevents sandboxed commands from starting.'],
+    // Source: https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/about-cloud-and-local-sandboxes (reviewed 2026-12-10).
+    ['userPolicy.network.allowLocalNetwork', 'Local network access', 'False restricts local network access where supported. In CLI/app on Linux it affects in-process web requests and remote MCP connections, not spawned shell commands or local MCP/LSP servers. On Windows, combining false with host rules or proxy settings prevents sandboxed commands from starting.'],
     ['userPolicy.seatbelt.keychainAccess', 'macOS Keychain access', 'False prevents sandboxed processes accessing the macOS Keychain. macOS only.']
   ].forEach(function (entry, index) { bool('sandbox', 'sandbox.' + entry[0], entry[1], entry[2], index > 4); });
   field('sandbox', 'sandbox.learningMode', 'Windows access recording', 'enum', 'deny enforces restrictions and records blocked access. The allow value requires native Windows device management and is ignored in managed-settings.json, so this generator does not emit it.', '', ['deny'], true);
@@ -156,7 +157,7 @@
     'sandbox.auth.gh': ['False keeps the GitHub token away from GitHub CLI calls in the sandbox.', 'Agent workflows that open pull requests or read issues through gh stop working.'],
     'sandbox.allowDevToolAccess': ['False blocks access to tool configs, caches, and registries that can hold credentials.', 'Authenticated package restores and builds commonly break.'],
     'sandbox.userPolicy.network.allowOutbound': ['False prevents sandboxed commands exfiltrating data or downloading untrusted code.', 'Package installs, API calls, and most builds need outbound access. Allowed hosts give finer control.'],
-    'sandbox.userPolicy.network.allowLocalNetwork': ['False blocks sandboxed access to internal services and cloud metadata endpoints.', 'Local databases, dev servers, and containers become unreachable.'],
+    'sandbox.userPolicy.network.allowLocalNetwork': ['False restricts access to internal services where supported, including in-process web requests and remote MCP connections in CLI/app on Linux.', 'May block local development services. On Linux, it cannot independently restrict local-network access for spawned shell commands or local MCP/LSP servers.'],
     'sandbox.userPolicy.seatbelt.keychainAccess': ['False keeps sandboxed processes away from stored macOS credentials.', 'Tools that read signing certificates or credentials from Keychain fail.'],
     'sandbox.learningMode': ['Records blocked access on Windows so you can tune the policy from real usage.', 'Only useful while tuning a Windows sandbox policy.'],
     'sandbox.userPolicy.filesystem.readwritePaths': ['Limit which directories agents may write beyond the defaults.', 'Matching is by exact path string, so missing paths break builds.'],

@@ -9,6 +9,11 @@ permalink: /changelog/
 
 Guide updates, including those from the [Copilot Governance Watch](https://github.com/{{ site.github.repository_nwo | default: 'beardofedu/awesome-copilot-governance' }}/blob/main/.github/workflows/copilot-governance-watch.md) workflow, are recorded here, newest first. Product updates link to their official sources and the training pages that were updated.
 
+## 2026-12-10
+
+- **Corrected** — Semantic indexing for non-GitHub repositories requires every licensing organization explicitly to set **Enabled**; **Unconfigured** behaves as disabled. This clarifies current documentation, not a newly dated launch ([source](https://docs.github.com/en/copilot/reference/enterprise-administrators/policy-conflicts)) — Updated: [Enterprise & Org Policies]({{ '/sections/enterprise-org-policies/' | relative_url }}), [Mental Model]({{ '/sections/mental-model/' | relative_url }}), [Model & Data Governance]({{ '/sections/model-data-governance/' | relative_url }})
+- **Corrected** — In CLI/app on Linux, the local-network setting cannot independently restrict spawned shell commands or local MCP/LSP servers, but still applies to in-process web requests and remote MCP connections. Aligned generator help and tradeoffs with this current-documentation limitation, without changing generated JSON ([source](https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/about-cloud-and-local-sandboxes)) — Updated: [CLI & App Sandboxing]({{ '/sections/cli-sandboxing/' | relative_url }}), [Managed Settings]({{ '/sections/managed-settings/' | relative_url }}), [Managed Settings Generator]({{ '/sections/managed-settings-generator/' | relative_url }})
+
 ## 2026-12-09
 
 - **Added** — Copilot code review repository setting "Filter comments by severity" (Show all, Show medium and high, Show high only) is generally available; it is repository-administrator-only with no documented organization or enterprise enforcement ([changelog](https://github.blog/changelog/2026-12-09-filter-comments-by-severity-in-copilot-code-review-ga/), [docs](https://docs.github.com/en/copilot/how-tos/copilot-on-github/set-up-copilot/configure-code-review#customizing-copilot-code-review)) — Updated: [Enterprise & Org Policies]({{ '/sections/enterprise-org-policies/' | relative_url }})
