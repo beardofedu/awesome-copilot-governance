@@ -3,7 +3,7 @@ layout: default
 title: "Enterprise & Org Policies (AI controls)"
 nav_order: 2
 permalink: /sections/enterprise-org-policies/
-last_reviewed: 2026-12-09
+last_reviewed: 2026-12-10
 ---
 
 # Enterprise & Org Policies (AI controls)
@@ -40,7 +40,7 @@ Treat availability as one layer of governance, not the whole control: enabling a
 - Copilot code review — **severity filter (Dec 9, 2026, generally available on github.com):** a repository setting under **Settings → Copilot → Code review**, "Filter comments by severity", controls which comments Copilot posts: **Show all comments** (default), **Show medium and high**, or **Show high only** (high-severity comments are always included). It applies to manual and automatic reviews in that repository, filtered comments aren't posted, and changing it requires repository administrator access. The docs list it only as a repository-level setting (also available through the code review settings API); they describe no organization or enterprise default or enforcement. Available wherever code review is available, including Pro, Pro+, Max, Business, and Enterprise ([changelog](https://github.blog/changelog/2026-12-09-filter-comments-by-severity-in-copilot-code-review-ga/), [docs](https://docs.github.com/en/copilot/how-tos/copilot-on-github/set-up-copilot/configure-code-review#customizing-copilot-code-review)).
 - Copilot code review — **dependency vulnerability and license scans (Dec 3, 2026, public preview, off by default):** reviews can check packages a pull request adds or updates against reviewed GitHub Advisory Database advisories (comments name the advisories, severity, and first patched version; low severity isn't reported) and against a built-in set of commonly allowed licenses (it does not use the enterprise license policy, and packages with no license information aren't flagged; use [open source license compliance](https://docs.github.com/enterprise-cloud@latest/code-security/concepts/supply-chain-security/open-source-license-compliance) for policy enforcement). The license scan doesn't run on branches where a ruleset requires open source license compliance results before merging. Enable each scan under organization or repository **Settings → Copilot → Code review**; a repository setting overrides the organization default. Available on Pro, Pro+, Max, Business, and Enterprise plans, and the scans add to the AI credits a review uses ([changelog](https://github.blog/changelog/2026-12-03-copilot-code-review-dependency-scans/), [docs](https://docs.github.com/copilot/how-tos/copilot-on-github/set-up-copilot/configure-code-review#configuring-dependency-scans)).
 - Suggestions matching public code (privacy)
-- Semantic indexing for non-GitHub repos
+- Semantic indexing for non-GitHub repos — for users licensed by multiple organizations, every licensing organization must explicitly set **Enabled**; **Unconfigured** behaves as disabled ([policy conflicts reference](https://docs.github.com/en/copilot/reference/enterprise-administrators/policy-conflicts)).
 - Copilot Metrics API access
 - Copilot CLI (independent client policy)
 - GitHub Copilot app (independent client policy — CLI and app can be toggled separately)

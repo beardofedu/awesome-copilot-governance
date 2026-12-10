@@ -3,7 +3,7 @@ layout: default
 title: "Mental Model: Where Controls Live"
 nav_order: 1
 permalink: /sections/mental-model/
-last_reviewed: 2026-12-06
+last_reviewed: 2026-12-10
 ---
 
 # Mental Model: Where Controls Live
@@ -22,3 +22,5 @@ Governance is about enabling teams to use Copilot responsibly, not simply turnin
 > - [Policy conflicts across organizations and enterprises](https://docs.github.com/en/copilot/reference/enterprise-administrators/policy-conflicts)
 
 Golden rule for conflicts: **enterprise beats org**; across **multiple orgs in one enterprise**, least-restrictive usually wins *except* for a sensitive shortlist (Metrics API, semantic indexing, public-code matching, code review without license) where most-restrictive wins; across **multiple enterprises**, most-restrictive usually wins *except* AI credit paid usage (applies per enterprise, not per user) and GitHub Spark.
+
+For semantic indexing of non-GitHub repositories, **every licensing organization must explicitly set Enabled**; **Unconfigured** behaves as disabled.
