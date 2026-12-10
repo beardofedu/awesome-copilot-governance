@@ -119,3 +119,10 @@ Two enterprise/org policies control whether unconfigured GA (general availabilit
 - Disable either policy at the enterprise or org level to stop auto-enablement; individual features/models can still be explicitly disabled to opt them out while the default policy stays on.
 
 **Training talking point:** "MCP servers in Copilot" being ON does not mean any server can run — it just unlocks MCP capability; the *allowlist* ([`managed-settings.json`]({{ '/sections/managed-settings/' | relative_url }})) does the actual restricting.
+
+### Prevent policy drift
+
+> **Official documentation**
+> - [GitHub Copilot policies for enterprises and organizations](https://docs.github.com/en/copilot/concepts/enterprise/policies)
+
+Review regularly who can change policies: enterprise owners or users with the "Manage enterprise AI controls" custom role permission, and organization owners or users with the relevant granular custom permissions. Use the audit log to monitor changes to policy settings and organization enablement.
