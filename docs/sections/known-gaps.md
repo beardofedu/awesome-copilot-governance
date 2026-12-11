@@ -3,12 +3,12 @@ layout: default
 title: "Known Gaps to Verify"
 nav_order: 14
 permalink: /sections/known-gaps/
-last_reviewed: 2026-12-09
+last_reviewed: 2026-12-10
 ---
 
 # Known Gaps to Verify
 
-Reviewed against official GitHub documentation on **December 9, 2026**.
+Reviewed against official GitHub documentation on **December 10, 2026**.
 
 ## Verified answers
 
@@ -129,5 +129,8 @@ The Nov 30 JetBrains release adds **Automation** (scheduled tasks, public previe
 
 > **Official source**
 > - [GitHub Copilot app, Microsoft Ignite releases](https://github.blog/changelog/2026-11-17-github-copilot-app-microsoft-ignite-releases/)
+> - [Managing Azure DevOps work with the GitHub Copilot app](https://docs.github.com/en/copilot/how-tos/github-copilot-app/manage-azure-devops-work)
 
-Azure DevOps integration (public preview) is off by default; users turn it on under **Settings** > **Experimental** and sign in under **Accounts** > **Add account** with a Microsoft account. Cloud sessions are not available for Azure DevOps repositories. The announcement does not say whether an enterprise policy or managed setting can enable or disable it; treat it as a user-level experimental feature until GitHub documents admin controls.
+**Partially answered by current documentation:** the integration remains public preview and off by default under **Settings** > **Experimental**; cloud sessions are unavailable for Azure DevOps repositories. Business and Enterprise users must have the **GitHub Copilot app policy** enabled. Azure DevOps permissions govern access, and the integration provides **no selected-repository restriction setting** or separate integration audit log; actions appear under the signed-in user's name ([docs](https://docs.github.com/en/copilot/how-tos/github-copilot-app/manage-azure-devops-work)).
+
+**Still unconfirmed:** whether an integration-specific enterprise policy or managed setting can enable or disable Azure DevOps independently of the app policy. Do not equate the user-level experimental toggle with centralized enforcement; use the documented app-policy prerequisite and Azure DevOps permissions while this narrower question remains open ([docs](https://docs.github.com/en/copilot/how-tos/github-copilot-app/manage-azure-devops-work)).

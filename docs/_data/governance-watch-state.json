@@ -2,11 +2,11 @@
   "sources": {
     "blog": {
       "reviewed_through": "2026-12-10",
-      "note": "Freshly reviewed the inclusive 2026-11-26 through 2026-12-10 window, including Blog and changelog chronology through older-than-window entries and relevant announcement bodies. Added the Copilot app Office integration's separate policy and Microsoft 365 data-handling boundaries; other announcements are already covered or nonactionable. The Office entry's displayed date and index timestamp differ, so no precise launch date is asserted. Supplemental checks leave existing gaps unresolved. Detailed source checklist: cache note for run 48490869309."
+      "note": "Freshly reviewed the inclusive 2026-11-26 through 2026-12-10 window: main Blog chronology and changelog feed pages through older-than-window entries, with relevant announcement bodies read. Added December 10 image-generation model-policy, billing, and provenance guidance. Other announcements are already covered or nonactionable. Detailed source checklist and exclusions: cache note for run 48619675277."
     },
     "docs": {
       "reviewed_through": "2026-12-10",
-      "note": "Freshly reviewed all eleven required documentation sources for the inclusive 2026-11-26 through 2026-12-10 window, including exact managed-settings and policy-surface matrices and applicable known gaps. Added the Office integration's documented licensing, tenant, context-transfer, model/terms, storage, and retention boundaries. Existing gaps remain unresolved; no verified shared field, enum, or model-identifier change. Event listings through all four GitHub pages match the calendar; inaccessible Ignite, Microsoft events, Frontier Summit, and VS Code Live evidence and dynamic AI Tour content remain unverified. Universe 2027 has a month but no bounded dates. Calendar unchanged. Detailed source checklist: cache note for run 48490869309."
+      "note": "Freshly reviewed all eleven required documentation sources for the inclusive 2026-11-26 through 2026-12-10 window, including support matrices and applicable known gaps. Added image-generation governance and clarified current Azure DevOps integration documentation: app-policy prerequisite, Azure permissions, repository-selection and audit limits, model context/local history, and revocation. A distinct Azure DevOps enablement policy remains unconfirmed; other existing gaps remain unresolved. No verified shared field, enum, or selectable model-identifier change. Four GitHub event-listing pages match the calendar; ambiguous or inaccessible successor evidence was not treated as verified. Universe 2027 has only a month, not bounded dates. Calendar unchanged. Detailed source checklist: cache note for run 48619675277."
     }
   }
 }
