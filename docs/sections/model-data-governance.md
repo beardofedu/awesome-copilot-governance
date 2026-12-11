@@ -31,6 +31,28 @@ last_reviewed: 2026-12-10
 - Multi-license conflict rule: same-enterprise multi-org → least restrictive (except the most-restrictive shortlist: Copilot Metrics API, semantic indexing for non-GitHub repos, public-code matching, code review for members without a license); cross-enterprise → most restrictive, **except** AI credit paid usage (applies per enterprise, not per user) and GitHub Spark. Semantic indexing for non-GitHub repositories requires **every licensing organization explicitly to set Enabled**; **Unconfigured** behaves as disabled ([policy conflicts reference](https://docs.github.com/en/copilot/reference/enterprise-administrators/policy-conflicts)).
 - **JetBrains Maven dependency metadata (Nov 30, 2026)** — opening or importing a Maven project automatically sends dependency coordinates to the GitHub Advisory Database for vulnerability checks. Include this automatic metadata transfer in client data-flow reviews ([changelog](https://github.blog/changelog/2026-11-30-automation-and-more-in-github-copilot-for-jetbrains/)).
 
+## Image generation
+
+Image generation became generally available on December 10, 2026, in VS Code, the Copilot app, Copilot CLI, and Copilot in the cloud on GitHub.com. The session's reasoning model invokes a dedicated **GPT Image 2.5 Flare** tool; organization and enterprise owners govern access through the image-generation model policy. Free and Student plans do not include image generation ([changelog](https://github.blog/changelog/2026-12-10-image-generation-in-copilot-ga/), [docs](https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/image-generation)).
+
+| Boundary | Documented behavior and administrator action |
+|---|---|
+| Cost and output | Images are previewed in the conversation and saved to the project. Text and image tokens are **billed separately from the session model** and count toward AI credits; include this tool in cost reviews rather than assuming the selected chat model's charges cover it ([docs](https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/image-generation#billing-for-image-generation)). |
+| Provenance | Microsoft's content provenance service adds signed **C2PA Content Credentials identifying GitHub Copilot**, plus an imperceptible watermark **when possible**. Screenshots, re-encoding, or metadata stripping usually remove C2PA metadata; do not treat it as an indelible audit record ([docs](https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/image-generation#content-provenance-and-safety)). |
+| Visible labeling and safety | The optional **"Made with AI"** watermark is off by default, user-controlled, and **cannot be required by organization or enterprise policy**. GitHub and OpenAI screen submitted text/images and generated or edited results, but these safety checks are distinct from an administrator-enforced labeling requirement ([docs](https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/image-generation#content-provenance-and-safety)). |
+
+## Azure DevOps in the Copilot app
+
+The public-preview integration requires the app policy to remain enabled for Business and Enterprise users, applies Azure DevOps permissions to every action, and offers no integration repository allowlist. Cloud sessions are unavailable for Azure DevOps repositories ([docs](https://docs.github.com/en/copilot/how-tos/github-copilot-app/manage-azure-devops-work)).
+
+| Boundary | Documented behavior and administrator action |
+|---|---|
+| Model context and terms | Returned Azure DevOps content can enter the selected model's context, including private code, pull request descriptions/diffs, comments, and build-log excerpts. Existing model restrictions, training settings, and enterprise policies continue to apply. GitHub-provided models follow the plan's Copilot terms; review other providers' terms and data handling separately ([docs](https://docs.github.com/en/copilot/how-tos/github-copilot-app/manage-azure-devops-work#data-shared-with-the-agent)). |
+| Local history and revocation | Chat and tool-result content is retained in local session history. Signing out removes locally stored authentication tokens but **does not revoke Microsoft access**; revocation uses Microsoft Entra account controls. Include both local records and Microsoft-side access in offboarding procedures ([docs](https://docs.github.com/en/copilot/how-tos/github-copilot-app/manage-azure-devops-work#data-shared-with-the-agent)). |
+| Action approvals | Session tool permissions apply, so pull request creation and review-thread actions can run without another prompt. **Agent Merge** is enabled per pull request; afterwards the agent can complete that pull request without a separate confirmation once Azure DevOps checks and policies pass. Review session permissions and repository checks before enabling unattended completion ([docs](https://docs.github.com/en/copilot/how-tos/github-copilot-app/manage-azure-devops-work)). |
+
+See [Visibility & Audit]({{ '/sections/audit-visibility/#azure-devops-integration-activity' | relative_url }}) for the integration's user attribution and audit limitation.
+
 ## Office files in the Copilot app
 
 The public-preview Office integration has a [separate access policy]({{ '/sections/enterprise-org-policies/#confirmed-named-policies' | relative_url }}). Treat agentic Office work as a distinct Microsoft 365 processing path, not simply another use of the model selected for the GitHub Copilot conversation ([Office integration documentation](https://docs.github.com/en/copilot/how-tos/github-copilot-app/working-with-office-files)).

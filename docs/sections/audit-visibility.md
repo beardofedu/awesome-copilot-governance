@@ -3,7 +3,7 @@ layout: default
 title: "Visibility & Audit (governance, not prevention)"
 nav_order: 10
 permalink: /sections/audit-visibility/
-last_reviewed: 2026-12-09
+last_reviewed: 2026-12-10
 ---
 
 # Visibility & Audit (governance, not prevention)
@@ -57,6 +57,10 @@ last_reviewed: 2026-12-09
 - **Sharing/visibility differs by surface:** synced CLI/app sessions are **unshared by default** and accessible only to the owning user (admins can gate sync availability but cannot see session content by enabling it); cloud agent sessions are **shared by default**, visible in the repo's "Agents" tab "All sessions" view to anyone with repo access.
 - **Retention controls:** locally stored sessions support share/delete/archive (archive not supported for CLI); cloud-agent sessions on GitHub.com support share/archive but **not delete**.
 - **Deleting synced CLI sessions is user-driven:** `/session delete` on a synced session prompts **Delete local only** (keeps the synced copy in the user's account) or **Delete local and synced data** (deletes both). `/session delete-all` and `/session prune` affect only local sessions, and deleting files under `~/.copilot/session-state/` never touches synced data or the local session store. A user can delete a synced session after its local copy is gone, from the **Remote** list in the CLI session picker (`/resume`, then **x** → **Delete**) or from the Copilot home page on GitHub.com; deletion can't be undone and covers sessions from the CLI, VS Code and the GitHub Copilot app. These are per-user actions, so administrators should not assume local cleanup removes synced history ([source](https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/chronicle)).
+
+### Azure DevOps integration activity
+
+The Copilot app provides **no separate audit log for its Azure DevOps integration**. Actions appear in Azure DevOps under the **signed-in user's name**; that attribution is not a distinct agent identity or a complete Copilot session audit trail. Include Azure DevOps activity records in investigations, and review the [model-context and local-history boundaries]({{ '/sections/model-data-governance/#azure-devops-in-the-copilot-app' | relative_url }}) separately ([integration documentation](https://docs.github.com/en/copilot/how-tos/github-copilot-app/manage-azure-devops-work#enterprise-controls-and-activity-records)).
 
 ### Server-to-server auth for GitHub Apps (generally available)
 
