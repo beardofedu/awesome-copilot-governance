@@ -134,3 +134,19 @@ The Nov 30 JetBrains release adds **Automation** (scheduled tasks, public previe
 **Partially answered by current documentation:** the integration remains public preview and off by default under **Settings** > **Experimental**; cloud sessions are unavailable for Azure DevOps repositories. Business and Enterprise users must have the **GitHub Copilot app policy** enabled. Azure DevOps permissions govern access, and the integration provides **no selected-repository restriction setting** or separate integration audit log; actions appear under the signed-in user's name ([docs](https://docs.github.com/en/copilot/how-tos/github-copilot-app/manage-azure-devops-work)).
 
 **Still unconfirmed:** whether an integration-specific enterprise policy or managed setting can enable or disable Azure DevOps independently of the app policy. Do not equate the user-level experimental toggle with centralized enforcement; use the documented app-policy prerequisite and Azure DevOps permissions while this narrower question remains open ([docs](https://docs.github.com/en/copilot/how-tos/github-copilot-app/manage-azure-devops-work)).
+
+### Issue artifacts in GitHub Issues
+
+> **Official sources**
+> - [Issue artifacts are now generally available](https://github.blog/changelog/2026-12-10-issue-artifacts-ga/)
+> - [Using artifacts with issues](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/using-artifacts-with-issues)
+
+The December 10 announcement says issue artifacts are generally available for GitHub Free, GitHub Team, and GitHub Enterprise Cloud on GitHub.com, with GitHub Enterprise Server support planned for version 3.25 and data-residency support planned for early 2027. The current documentation still says the feature is in **public preview** and lists availability only for GitHub.com and GitHub Enterprise Cloud. Artifacts are durable content attached to an issue, can be shared by URL, keep a version history, and can be created by agents through the GitHub MCP server, GitHub CLI, or REST API. HTML artifacts open in source view. Selecting **Preview** runs the HTML in a restricted sandbox; user-provided code may send its contents to external sites. Review the source and preview only artifacts from trusted sources. The documentation does not describe an organization or enterprise policy that enables, disables, or restricts artifacts, and it does not say whether artifact creation, edits, or deletions appear in audit logs. Until GitHub documents these controls, do not assume an enterprise control applies, and do not assume Enterprise Server or data-residency availability.
+
+### GitHub Desktop 4.0 Copilot-assisted commits and per-account identity
+
+> **Official sources**
+> - [GitHub Desktop 4.0: Copilot-assisted and per-account commits](https://github.blog/changelog/2026-12-10-github-desktop-4-0-account-aware-authorship-and-copilot-assisted-commits-ga-ga/)
+> - [Committing changes with GitHub Copilot in GitHub Desktop](https://docs.github.com/en/desktop/making-changes-in-a-branch/committing-changes-with-github-copilot-in-github-desktop)
+
+Copilot-assisted commits let a user select changes, after which Copilot plans, splits, and creates focused commits with generated messages. The announcement says the feature is available on all GitHub Copilot plans. The **Copilot in GitHub Desktop** setting must be enabled for the account and may be managed by an organization or enterprise. If the repository's account lacks access, Desktop can use another signed-in account that has access. A separate control specifically for assisted commits has not been verified. Separately, each account can set its own commit name and email for repositories assigned to it, and sharing those identities with external Git applications is opt-in. Do not assume per-account identities satisfy an enterprise authorship requirement.
